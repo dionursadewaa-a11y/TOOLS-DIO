@@ -1,0 +1,3047 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0c4a6e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Promo Studio">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230c4a6e'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='40' fill='url(%23g)'/%3E%3Ccircle cx='96' cy='96' r='62' fill='%230a2a4a' stroke='%23fbbf24' stroke-width='10'/%3E%3Cpolygon points='80,64 130,96 80,128' fill='%23ffffff'/%3E%3C/svg%3E">
+<title>Dual Promo Studio • PRO V9.2 &amp; OOTD Anak (GitHub Pages)</title>
+<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/mp4-muxer@5.1.3/build/mp4-muxer.min.js';document.head.appendChild(s);"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body {
+    background: linear-gradient(160deg, #f8fafc 0%, #e0f2fe 46%, #fef3c7 100%);
+    color: #0f172a;
+    min-height: 100vh;
+    padding: 12px 11px 52px;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 530px; margin: 0 auto; }
+  .top-head { text-align: center; margin-bottom: 10px; }
+  .top-head h1 { font-size: 1.15rem; font-weight: 900; color: #0c4a6e; }
+  .top-head p { font-size: 0.74rem; color: #475569; font-weight: 600; margin-top: 2px; }
+
+  /* Global Server & API Key Bar (Shared by Both Studios!) */
+  .srv-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.71rem; font-weight: 800; padding: 5px 12px;
+    border-radius: 99px; margin: 6px 0 8px;
+    background: #fffbeb; color: #92400e; border: 1.5px solid #f59e0b;
+  }
+  .srv-pill.online { background: #ecfdf5; color: #065f46; border-color: #10b981; }
+
+  .key-card {
+    background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px;
+    padding: 10px 12px; margin-bottom: 10px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+  }
+  .key-row { display: flex; gap: 6px; align-items: center; }
+  .key-row .inp { margin-bottom: 0; font-size: 13px; padding: 8px 10px; }
+  .btn-save-key {
+    flex-shrink: 0; border: none; border-radius: 9px; padding: 9px 13px;
+    background: #0c4a6e; color: #ffffff; font-size: 0.76rem; font-weight: 900; cursor: pointer;
+  }
+  .key-st { font-size: 0.70rem; font-weight: 800; color: #475569; margin-top: 5px; }
+  .key-st.ok { color: #059669; }
+
+  /* Main 2-Studio Tab Bar */
+  .studio-tabs {
+    display: flex; gap: 7px; background: #ffffff; padding: 5px;
+    border-radius: 15px; border: 1.5px solid #cbd5e1; margin-bottom: 12px;
+    box-shadow: 0 8px 20px rgba(12, 74, 110, 0.08);
+  }
+  .st-tab {
+    flex: 1; border: none; border-radius: 11px; padding: 11px 8px;
+    background: transparent; color: #475569; font-size: 0.80rem; font-weight: 900;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .st-tab.active-app { background: linear-gradient(135deg, #0284c7, #0c4a6e); color: #ffffff; box-shadow: 0 4px 12px rgba(2,132,199,0.28); }
+  .st-tab.active-aff { background: linear-gradient(135deg, #ec4899, #db2777); color: #ffffff; box-shadow: 0 4px 12px rgba(219,39,119,0.28); }
+  .studio-pane { display: none; }
+  .studio-pane.show { display: block; }
+
+  .stage-card {
+    background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 18px;
+    padding: 12px; margin-bottom: 11px; text-align: center;
+    box-shadow: 0 12px 30px rgba(12, 74, 110, 0.09);
+  }
+  .canvas-box {
+    position: relative; width: 100%; max-width: 300px; aspect-ratio: 9 / 16;
+    margin: 0 auto; border-radius: 16px; overflow: hidden;
+    border: 2.5px solid #0284c7; background: #f0f9ff;
+    box-shadow: 0 16px 36px rgba(2, 132, 199, 0.20);
+  }
+  .canvas-box.pink { border-color: #ec4899; background: #fdf2f8; box-shadow: 0 16px 36px rgba(219, 39, 119, 0.18); }
+  canvas { width: 100%; height: 100%; display: block; }
+  .prog-wrap {
+    width: 100%; height: 8px; background: #e2e8f0; border-radius: 99px;
+    overflow: hidden; margin-top: 10px;
+  }
+  .prog-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #0284c7, #f59e0b, #10b981);
+    transition: width 0.05s linear;
+  }
+  .prog-fill.pink { background: linear-gradient(90deg, #ec4899, #f59e0b, #10b981); }
+  .time-row {
+    display: flex; justify-content: space-between; font-size: 0.71rem; color: #475569;
+    font-weight: 800; margin-top: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .jump-row { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+  .jump-btn {
+    border: 1px solid #cbd5e1; background: #f8fafc; color: #0c4a6e;
+    border-radius: 99px; padding: 4px 9px; font-size: 0.68rem; font-weight: 800; cursor: pointer;
+  }
+
+  .panel {
+    background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 16px;
+    padding: 13px; margin-bottom: 11px;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+  }
+  .vo-panel {
+    background: linear-gradient(135deg, #f0f9ff 0%, #fffbeb 100%);
+    border: 2px solid #0284c7; border-radius: 16px; padding: 13px; margin-bottom: 11px;
+  }
+  .vo-panel.pink {
+    background: linear-gradient(135deg, #fdf2f8 0%, #fffbeb 100%);
+    border-color: #ec4899;
+  }
+  .vo-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .vo-title { font-size: 0.87rem; font-weight: 900; color: #0c4a6e; }
+  .vo-title.pink { color: #9d174d; }
+  .vo-badge {
+    font-size: 0.66rem; font-weight: 900; padding: 3px 9px; border-radius: 99px;
+    background: #0284c7; color: #ffffff; white-space: nowrap;
+  }
+  .lbl { display: block; font-size: 0.74rem; font-weight: 800; color: #1e293b; margin-bottom: 4px; }
+  .inp, .sel, .ta {
+    width: 100%; background: #f8fafc; color: #0f172a;
+    border: 1.5px solid #cbd5e1; border-radius: 10px;
+    padding: 9px 11px; font-size: 13.5px; font-weight: 700;
+    outline: none; margin-bottom: 9px;
+  }
+  .ta { font-size: 12.5px; font-weight: 600; line-height: 1.5; resize: vertical; min-height: 82px; }
+  .inp:focus, .sel:focus, .ta:focus { border-color: #0284c7; background: #ffffff; }
+  .row { display: flex; gap: 8px; }
+  .row > * { flex: 1; }
+
+  .file-drop {
+    background: #f8fafc; border: 1.5px dashed #0284c7; border-radius: 11px;
+    padding: 9px 10px; margin-bottom: 9px;
+  }
+  .file-drop.pink { border-color: #ec4899; background: #fdf2f8; }
+  .file-drop input[type="file"] { width: 100%; font-size: 0.76rem; color: #0f172a; }
+  .file-meta { font-size: 0.71rem; font-weight: 800; color: #059669; margin-top: 4px; }
+
+  .bgm-box {
+    display: none; background: #f0f9ff; border: 1.5px dashed #0284c7;
+    border-radius: 11px; padding: 10px; margin-bottom: 10px;
+  }
+  .bgm-box.show { display: block; }
+
+  .btn {
+    width: 100%; border: none; border-radius: 12px; padding: 13px 12px;
+    font-size: 0.9rem; font-weight: 900; cursor: pointer; color: #ffffff;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-vo { background: linear-gradient(135deg, #059669, #047857); box-shadow: 0 5px 14px rgba(5,150,105,0.24); }
+  .btn-pink { background: linear-gradient(135deg, #ec4899, #db2777); box-shadow: 0 5px 14px rgba(219,39,119,0.26); }
+  .btn-play { background: linear-gradient(135deg, #0284c7, #0369a1); box-shadow: 0 5px 14px rgba(2,132,199,0.24); }
+  .btn-rec { background: linear-gradient(135deg, #d97706, #b45309); margin-top: 8px; box-shadow: 0 5px 14px rgba(217,119,6,0.24); }
+  .btn-stop { background: linear-gradient(135deg, #dc2626, #991b1b); margin-top: 8px; display: none; }
+  .btn-copy { background: linear-gradient(135deg, #0c4a6e, #0284c7); margin-top: 4px; padding: 11px; font-size: 0.83rem; }
+  .btn-sub { background: #ffffff; color: #9d174d; border: 1.5px solid #ec4899; margin-top: 7px; padding: 10px; font-size: 0.82rem; }
+
+  .status {
+    margin-top: 9px; background: #f8fafc; border: 1.5px solid #cbd5e1;
+    border-radius: 10px; padding: 9px 11px; font-size: 0.73rem;
+    color: #334155; font-weight: 700; min-height: 38px; line-height: 1.45;
+  }
+  .status.ok { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+  .status.warn { border-color: #f59e0b; background: #fffbeb; color: #92400e; }
+  .status.err { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
+
+  .clip-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .clip-pill {
+    font-size: 0.68rem; font-weight: 800; padding: 4px 8px; border-radius: 8px;
+    background: #ffffff; border: 1px solid #cbd5e1; color: #475569; cursor: pointer;
+  }
+  .clip-pill.ok { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+
+  details.vo-det {
+    margin-top: 9px; background: rgba(255,255,255,0.88);
+    border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 10px;
+  }
+  details.vo-det summary { font-size: 0.74rem; font-weight: 800; color: #475569; cursor: pointer; }
+  .vo-seg-inp {
+    width: 100%; background: #ffffff; color: #0f172a;
+    border: 1px solid #cbd5e1; border-radius: 8px; padding: 7px 9px;
+    font-size: 12.5px; font-weight: 600; margin-top: 4px; margin-bottom: 7px;
+    resize: vertical; min-height: 46px;
+  }
+  .cap-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+  .cap-tab {
+    flex: 1; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #475569;
+    border-radius: 9px; padding: 8px 5px; font-size: 0.72rem; font-weight: 900; cursor: pointer;
+  }
+  .cap-tab.active { background: #0c4a6e; color: #ffffff; border-color: #0c4a6e; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-head">
+    <h1>🎬 Dual Promo Studio • PRO V9.2 &amp; OOTD Anak</h1>
+    <p>100% Jalan Langsung di <b>GitHub Pages (Aktif 24 Jam Tanpa Termux!)</b> — Promo Aplikasi 3D + Affiliate OOTD Anak!</p>
+    <span class="srv-pill online" id="srvPill">🟢 GitHub Pages Aktif 24 Jam • Tanpa Termux!</span>
+  </div>
+
+  <!-- SHARED PERMANENT GEMINI API KEY -->
+  <div class="key-card">
+    <label class="lbl" for="apiKeyInp" style="margin-bottom:4px;">🔑 Gemini API Key (Disimpan Aman di HP Lu Saja — Bukan di GitHub!)</label>
+    <div class="key-row">
+      <input type="password" id="apiKeyInp" class="inp" placeholder="Tempel AIzaSy... dari aistudio.google.com">
+      <button type="button" class="btn-save-key" id="btnSaveKey">💾 Simpan</button>
+    </div>
+    <div class="key-st" id="keySt">Tempel sekali saja, tersimpan permanen di browser HP lu (<b>localStorage</b>) &amp; otomatis aktif di semua HTML lain pada GitHub lu!</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding-top:8px;border-top:1px dashed #cbd5e1;font-size:0.70rem;font-weight:800;color:#475569;">
+      <span id="voCacheInfo">🎧 Cache Suara HP: 0 klip</span>
+      <button type="button" id="btnClearVoCache" style="border:1px solid #cbd5e1;background:#f8fafc;color:#334155;border-radius:8px;padding:4px 9px;font-size:0.70rem;font-weight:800;cursor:pointer;">🧹 Bersihkan Cache</button>
+    </div>
+  </div>
+
+  <!-- 2 STUDIO TABS -->
+  <div class="studio-tabs">
+    <button type="button" class="st-tab active-app" id="tabBtnApp">🚀 Promo Aplikasi (3D)</button>
+    <button type="button" class="st-tab" id="tabBtnAff">👗 Affiliate OOTD Anak</button>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- TAB 1: PROMO APLIKASI BUKU SAKU PRO V9.2 (DYNAMIC TIMELINE ANTI CUT!)   -->
+  <!-- ======================================================================= -->
+  <div class="studio-pane show" id="paneApp">
+    <div class="stage-card">
+      <div class="canvas-box">
+        <canvas id="stageApp" width="720" height="1280"></canvas>
+      </div>
+      <div class="prog-wrap"><div class="prog-fill" id="progApp"></div></div>
+      <div class="time-row">
+        <span id="sceneLblApp">Timeline Dinamis • Anti Kepotong 100%!</span>
+        <span id="timeLblApp">0.0s / 49.0s</span>
+      </div>
+      <div class="jump-row" id="jumpRowApp">
+        <button type="button" class="jump-btn" data-act="wheel">🎡 3D Wheel</button>
+        <button type="button" class="jump-btn" data-act="ce">🧭 Compass</button>
+        <button type="button" class="jump-btn" data-act="sun">🌅 Sunrise</button>
+        <button type="button" class="jump-btn" data-act="anc">⛓️ 3D Anchor</button>
+        <button type="button" class="jump-btn" data-act="slp">⚙️ Slip</button>
+        <button type="button" class="jump-btn" data-act="kam">📖 3D Kamus</button>
+        <button type="button" class="jump-btn" data-act="cta">💬 CTA</button>
+      </div>
+    </div>
+
+    <div class="vo-panel">
+      <div class="vo-head">
+        <div class="vo-title">🎙️ Auto VO Cewek Muda (Timeline Ikut Suara — Nol Kepotong!)</div>
+        <span class="vo-badge" id="voBadgeApp">Belum Generate</span>
+      </div>
+      <div class="row">
+        <div style="flex:1.45;">
+          <label class="lbl" for="voPresetApp">Suara Produk Digital:</label>
+          <select id="voPresetApp" class="sel" style="margin-bottom:8px;">
+            <option value="kore_muda" selected>✨ Kore — Cewek Muda Ceria &amp; Antusias (Gemini)</option>
+            <option value="sulafat_muda">🌟 Sulafat — Cewek Muda Ramah &amp; Jernih (Gemini)</option>
+            <option value="aoede_pro">💛 Aoede — Cewek Muda Elegan &amp; Tegas (Gemini)</option>
+            <option value="puck_cowok">🔥 Puck — Cowok Muda Antusias (Gemini)</option>
+          </select>
+        </div>
+        <div style="flex:0.75;">
+          <label class="lbl" for="voDuckApp">Auto-Ducking:</label>
+          <select id="voDuckApp" class="sel" style="margin-bottom:8px;">
+            <option value="on" selected>✅ Aktif</option>
+            <option value="off">Mati</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" class="btn btn-vo" id="btnGenVoApp">🎙️ Generate Auto VO Cewek Muda (6 Adegan Utuh!)</button>
+      <div class="clip-pills" id="clipPillsApp"></div>
+      <div class="status" id="voStApp" style="margin-top:8px;">Durasi setiap adegan video sekarang <b>otomatis melar mengikuti panjang suara VO asli (1.0x)</b> — dijamin 100% tidak ada kata yang kepotong!</div>
+      <details class="vo-det">
+        <summary>✏️ Intip / Edit Naskah VO 6 Adegan (Sudah Ringkas &amp; Natural)</summary>
+        <div id="voScriptWrapApp" style="margin-top:8px;"></div>
+      </details>
+    </div>
+
+    <div class="panel">
+      <label class="lbl" for="ctaApp">Teks Tombol Chat Admin (CTA Penutup):</label>
+      <input type="text" id="ctaApp" class="inp" value="💬 CHAT ADMIN SEKARANG — AKSES VIP ⚓" maxlength="44">
+      <div class="row">
+        <div>
+          <label class="lbl" for="resApp">Resolusi MP4</label>
+          <select id="resApp" class="sel">
+            <option value="720" selected>720×1280 HD (Ideal WA)</option>
+            <option value="1080">1080×1920 Full HD (TikTok)</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" for="audioApp">Audio &amp; Musik</label>
+          <select id="audioApp" class="sel">
+            <option value="epic" selected>🎻 Musik Futuristik + SFX Wheel</option>
+            <option value="sfx">🔊 VO + SFX Wheel Saja (TikTok)</option>
+            <option value="custom">🎵 Lagu MP3 Sendiri + SFX</option>
+          </select>
+        </div>
+      </div>
+      <div class="bgm-box" id="bgmBoxApp">
+        <label class="lbl" for="bgmFileApp">Pilih File Lagu MP3 / M4A dari HP:</label>
+        <input type="file" id="bgmFileApp" accept="audio/*" style="width:100%;font-size:0.78rem;margin-bottom:6px;">
+        <div class="file-meta" id="bgmInfoApp">Belum ada file dipilih.</div>
+      </div>
+      <button type="button" class="btn btn-play" id="btnPrevApp">▶️ Preview Full + VO Utuh + 3D Wheel</button>
+      <button type="button" class="btn btn-rec" id="btnRendApp">🚀 Render MP4 Frame-by-Frame (WA &amp; TikTok)</button>
+      <button type="button" class="btn btn-stop" id="btnStopApp">⏹️ Batalkan</button>
+      <div class="status" id="stApp">1) Klik <b>🎙️ Generate Auto VO</b> dulu ➔ 2) <b>▶️ Preview</b> (cek semua kalimat tuntas utuh!) ➔ 3) <b>🚀 Render MP4</b>.</div>
+    </div>
+
+    <div class="panel">
+      <div class="vo-head" style="margin-bottom:8px;">
+        <div class="vo-title">📝 Caption &amp; Hashtag Buku Saku Pelaut</div>
+        <span class="vo-badge" style="background:#d97706;">Siap Copy</span>
+      </div>
+      <div class="cap-tabs" id="capTabsApp">
+        <button type="button" class="cap-tab active" data-cap="tiktok">🎵 TikTok</button>
+        <button type="button" class="cap-tab" data-cap="wa">💬 WhatsApp</button>
+        <button type="button" class="cap-tab" data-cap="hardsell">🔥 Compass</button>
+      </div>
+      <textarea id="capBoxApp" class="ta" style="min-height:148px;"></textarea>
+      <button type="button" class="btn btn-copy" id="btnCopyCapApp">📋 Salin Caption + Hashtag</button>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- TAB 2: STUDIO AFFILIATE OOTD ANAK (GABUNG 10s + 5s + BERSINAR + SULAFAT)-->
+  <!-- ======================================================================= -->
+  <div class="studio-pane" id="paneAff">
+    <div class="stage-card">
+      <div class="canvas-box pink">
+        <canvas id="stageAff" width="720" height="1280"></canvas>
+      </div>
+      <div class="prog-wrap"><div class="prog-fill pink" id="progAff"></div></div>
+      <div class="time-row">
+        <span id="sceneLblAff">Upload Video 1 (10s) &amp; Video 2 (5s)</span>
+        <span id="timeLblAff">0.0s / 15.0s</span>
+      </div>
+    </div>
+
+    <!-- STEP 1: UPLOAD 2 CLIPS -->
+    <div class="panel">
+      <div class="vo-head" style="margin-bottom:8px;">
+        <div class="vo-title pink">🎞️ 1. Upload 2 Video Model Anak (10 dtk + 5 dtk)</div>
+        <span class="vo-badge" style="background:#db2777;" id="affDurBadge">0.0 dtk</span>
+      </div>
+      <div class="file-drop pink">
+        <label class="lbl" for="affVid1">Video Klip 1 (Contoh: 10 detik — Tampil Full OOTD):</label>
+        <input type="file" id="affVid1" accept="video/*">
+        <div class="file-meta" id="affMeta1">Belum dipilih.</div>
+      </div>
+      <div class="file-drop pink">
+        <label class="lbl" for="affVid2">Video Klip 2 (Contoh: 5 detik — Close-up / Pose Lucu):</label>
+        <input type="file" id="affVid2" accept="video/*">
+        <div class="file-meta" id="affMeta2">Belum dipilih.</div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label class="lbl" for="affGlowSel">Efek Transisi Bersinar:</label>
+          <select id="affGlowSel" class="sel">
+            <option value="gold" selected>✨ Kilau Emas Hangat (Luxury)</option>
+            <option value="pearl">🌸 Cahaya Mutiara Lembut</option>
+            <option value="sparkle">💎 Kilatan Bintang Cepat</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" for="affTransDur">Durasi Kilau:</label>
+          <select id="affTransDur" class="sel">
+            <option value="0.6">0.6 dtk (Cepat)</option>
+            <option value="0.85" selected>0.85 dtk (Halus)</option>
+            <option value="1.1">1.1 dtk (Megah)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label class="lbl" for="affBadgeTxt">Stiker Keranjang Kuning (Opsional):</label>
+          <input type="text" id="affBadgeTxt" class="inp" value="" placeholder="Kosong = bersih tanpa teks (atau isi misal: Cek Keranjang Kuning 🛒)">
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: AI AUTO SCRIPT + VO IBU LEMBUT (SULAFAT) -->
+    <div class="vo-panel pink">
+      <div class="vo-head">
+        <div class="vo-title pink">🤱 2. Naskah AI &amp; VO Ibu-Ibu Lembut (Sulafat)</div>
+        <span class="vo-badge" style="background:#db2777;" id="voBadgeAff">Belum Generate</span>
+      </div>
+
+      <div class="file-drop pink" style="margin-bottom:8px;">
+        <label class="lbl" for="affProdImg">📸 Foto Produk OOTD Anak (Opsional — Biar AI Baca Otomatis!):</label>
+        <input type="file" id="affProdImg" accept="image/*">
+        <div class="file-meta" id="affImgMeta">Bisa foto dress, setelan, sepatu, celana, hijab, atau full OOTD.</div>
+      </div>
+
+      <div class="row">
+        <div style="flex:0.9;">
+          <label class="lbl" for="affCatSel">Jenis Produk:</label>
+          <select id="affCatSel" class="sel">
+            <option value="Dress / Gamis Anak">👗 Dress / Gamis</option>
+            <option value="Setelan OOTD Anak" selected>👕 Setelan OOTD</option>
+            <option value="Sepatu / Sandal Anak">👟 Sepatu / Sandal</option>
+            <option value="Hijab Anak">🧕 Hijab Anak</option>
+            <option value="Celana / Rok Anak">👖 Celana / Rok</option>
+            <option value="OOTD Anak Lengkap (Atas-Bawah)">✨ Full OOTD</option>
+          </select>
+        </div>
+        <div style="flex:1.1;">
+          <label class="lbl" for="affProdInfo">Detail Singkat (Warna/Bahan):</label>
+          <input type="text" id="affProdInfo" class="inp" placeholder="Misal: dress burgundi berkerah pita, bahan adem">
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-pink" id="btnAiScriptAff">✨ Buat Naskah VO + Caption AI (Pas Durasi Video!)</button>
+
+      <label class="lbl" for="affScriptBox" style="margin-top:9px;">Naskah Voice Over Ibu Lembut (Otomatis Terisi — Bisa Diedit):</label>
+      <textarea id="affScriptBox" class="ta">Bunda, cari OOTD anak yang manis banget buat si kecil? Nih, modelnya lucu dengan bahan super lembut dan adem, bikin anak bebas gerak seharian. Yuk, langsung cek keranjang kuning sekarang ya Bun!</textarea>
+
+      <div class="row">
+        <div style="flex:1.3;">
+          <label class="lbl" for="affVoiceSel">Suara Ibu Lembut:</label>
+          <select id="affVoiceSel" class="sel" style="margin-bottom:8px;">
+            <option value="sulafat_ibu" selected>🤱 Sulafat — Ibu-Ibu Lembut &amp; Ramah (Persis Contoh!)</option>
+            <option value="aoede_ibu">💛 Aoede — Ibu Hangat &amp; Halus (Gemini)</option>
+            <option value="kore_ibu">✨ Kore — Bunda Muda Ceria (Gemini)</option>
+          </select>
+        </div>
+        <div style="flex:0.7;">
+          <label class="lbl" for="affAudioMode">Latar Audio:</label>
+          <select id="affAudioMode" class="sel" style="margin-bottom:8px;">
+            <option value="sfx" selected>🔊 VO + Kilau (TikTok)</option>
+            <option value="soft">🎹 VO + Musik Lembut</option>
+            <option value="custom">🎵 VO + MP3 Sendiri</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="bgm-box" id="bgmBoxAff" style="border-color:#ec4899;background:#fdf2f8;">
+        <label class="lbl" for="bgmFileAff">Pilih File Lagu MP3 / M4A dari HP:</label>
+        <input type="file" id="bgmFileAff" accept="audio/*" style="width:100%;font-size:0.78rem;margin-bottom:6px;">
+        <div class="file-meta" id="bgmInfoAff">Belum ada file dipilih.</div>
+      </div>
+
+      <button type="button" class="btn btn-vo" id="btnGenVoAff">🎙️ Generate VO Ibu-Ibu Lembut (Sulafat)</button>
+      <button type="button" class="btn btn-sub" id="btnTestVoAff" style="display:none;">🔊 Tes Dengar Suara VO Ibu Lembut</button>
+      <div class="status" id="voStAff" style="margin-top:8px;">Klik <b>✨ Buat Naskah AI</b> (atau pakai naskah di atas) ➔ lalu klik <b>🎙️ Generate VO Ibu-Ibu Lembut</b>!</div>
+    </div>
+
+    <!-- STEP 3: PREVIEW & RENDER AFFILIATE MP4 -->
+    <div class="panel">
+      <div class="row">
+        <div>
+          <label class="lbl" for="resAff">Resolusi Output MP4</label>
+          <select id="resAff" class="sel">
+            <option value="720" selected>720×1280 HD (Cepat &amp; Tajam)</option>
+            <option value="1080">1080×1920 Full HD (Ultra Tajam TikTok)</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" for="affMuteOrig">Audio Asli Video:</label>
+          <select id="affMuteOrig" class="sel">
+            <option value="mute" selected>🔇 Bisukan (Bersih buat VO)</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-play" id="btnPrevAff">▶️ Preview Gabungan + Transisi Bersinar + VO</button>
+      <button type="button" class="btn btn-rec" id="btnRendAff">🚀 Render MP4 Frame-by-Frame (10s + 5s Bersinar!)</button>
+      <button type="button" class="btn btn-stop" id="btnStopAff">⏹️ Batalkan</button>
+      <div class="status" id="stAff">Upload <b>Video 1</b> &amp; <b>Video 2</b> di atas, generate VO Ibu Lembut, lalu langsung Render MP4 mulus 30 FPS!</div>
+    </div>
+
+    <!-- STEP 4: AUTO CAPTION & HASHTAG AFFILIATE -->
+    <div class="panel">
+      <div class="vo-head" style="margin-bottom:8px;">
+        <div class="vo-title pink">📝 Caption &amp; Hashtag TikTok Affiliate OOTD Anak</div>
+        <span class="vo-badge" style="background:#db2777;">Siap Copy</span>
+      </div>
+      <textarea id="capBoxAff" class="ta" style="min-height:132px;">Bunda, gemes banget kan OOTD anak ini?! 😍✨
+Modelnya manis banget, bahannya lembut, adem, dan bikin si kecil tetap nyaman aktif seharian!
+
+Cek warna &amp; ukurannya sebelum kehabisan — langsung klik keranjang kuning di bawah ya Bun! 🛒💛
+
+#ootdanak #bajuanak #fashionanak #dressanak #setelananak #outfitanak #bajuanaklucu #racuntiktok #racunshopee #fyp</textarea>
+      <button type="button" class="btn btn-pink" id="btnCopyCapAff" style="padding:11px;font-size:0.84rem;">📋 Salin Caption + Hashtag OOTD</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hidden video elements for deterministic frame-by-frame Affiliate stitching -->
+<video id="hidVid1" playsinline muted preload="auto" style="display:none;"></video>
+<video id="hidVid2" playsinline muted preload="auto" style="display:none;"></video>
+
+<script>
+(function () {
+  "use strict";
+
+  var FPS = 30;
+  var PI = Math.PI;
+  var TWO_PI = Math.PI * 2;
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function seg(t, t0, t1) { return clamp((t - t0) / (t1 - t0), 0, 1); }
+  function easeOutCubic(x) { return 1 - Math.pow(1 - clamp(x, 0, 1), 3); }
+  function easeOutQuart(x) { return 1 - Math.pow(1 - clamp(x, 0, 1), 4); }
+  function easeInCubic(x) { x = clamp(x, 0, 1); return x * x * x; }
+  function easeInOutCubic(x) {
+    x = clamp(x, 0, 1);
+    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  }
+  function easeOutBack(x) {
+    x = clamp(x, 0, 1);
+    var c1 = 1.70158, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+  }
+
+  function copyStr(txt, btnEl, okLabel) {
+    var done = function () {
+      var old = btnEl.textContent;
+      btnEl.textContent = okLabel || "✅ Berhasil Disalin!";
+      setTimeout(function () { btnEl.textContent = old; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done).catch(function () {
+        var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (e) {} ta.remove(); done();
+      });
+    } else {
+      var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {} ta.remove(); done();
+    }
+  }
+
+  async function measureAudioDur(arrBuf) {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      var ac = new AC();
+      var b = await ac.decodeAudioData(arrBuf.slice(0));
+      var d = b.duration;
+      try { ac.close(); } catch (e) {}
+      return d;
+    } catch (e) { return 0; }
+  }
+
+  async function pickVideoCodecConfig(W, H, durSec) {
+    var codecs = ["avc1.420028", "avc1.42001f", "avc1.4d0028", "avc1.4d002a", "avc1.640028"];
+    var bitrate = W === 1080 ? (durSec > 25 ? 5500000 : 7500000) : (durSec > 25 ? 3500000 : 4800000);
+    for (var i = 0; i < codecs.length; i++) {
+      var cfg = { codec: codecs[i], width: W, height: H, bitrate: bitrate, framerate: FPS, avc: { format: "avc" } };
+      try {
+        var sup = await VideoEncoder.isConfigSupported(cfg);
+        if (sup && sup.supported) return cfg;
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  async function pickAudioCodecConfig() {
+    if (typeof AudioEncoder === "undefined") return null;
+    var rates = [48000, 44100];
+    for (var i = 0; i < rates.length; i++) {
+      var cfg = { codec: "mp4a.40.2", sampleRate: rates[i], numberOfChannels: 2, bitrate: 128000 };
+      try {
+        var sup = await AudioEncoder.isConfigSupported(cfg);
+        if (sup && sup.supported) return cfg;
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  // =========================================================================
+  // STANDALONE GITHUB PAGES ENGINE: DIRECT GEMINI API + LOCALSTORAGE + IDB CACHE
+  // (100% Client-Side • Zero Termux Needed • API Key Never Leaves User's Phone!)
+  // =========================================================================
+  var srvPill = document.getElementById("srvPill");
+  var apiKeyInp = document.getElementById("apiKeyInp");
+  var btnSaveKey = document.getElementById("btnSaveKey");
+  var keySt = document.getElementById("keySt");
+  var voCacheInfo = document.getElementById("voCacheInfo");
+  var btnClearVoCache = document.getElementById("btnClearVoCache");
+
+  var KEY_STORAGE = "bsm_gemini_api_key";
+  var serverOnline = true; // Always ready directly from browser!
+  var hasServerApiKey = false;
+
+  function getSavedApiKey() {
+    try { return (localStorage.getItem(KEY_STORAGE) || "").trim(); } catch (e) { return ""; }
+  }
+
+  function updateKeyUI() {
+    var k = getSavedApiKey();
+    hasServerApiKey = k.length >= 15;
+    if (hasServerApiKey) {
+      var hint = k.slice(0, 6) + "..." + k.slice(-4);
+      keySt.className = "key-st ok";
+      keySt.style.color = "";
+      keySt.textContent = "✅ API Key tersimpan aman di HP lu (" + hint + ") — siap pakai di kedua tab & semua HTML GitHub lu!";
+      apiKeyInp.placeholder = "Tersimpan di HP lu ✓ (isi baru jika ingin ganti)";
+      srvPill.className = "srv-pill online";
+      srvPill.textContent = "🟢 GitHub Pages Aktif 24 Jam • Gemini AI Ready!";
+    } else {
+      keySt.className = "key-st";
+      keySt.style.color = "";
+      keySt.textContent = "Tempel Gemini API Key gratis dari aistudio.google.com lalu klik Simpan (hanya tersimpan di HP lu).";
+      srvPill.className = "srv-pill";
+      srvPill.textContent = "🟡 GitHub Pages Aktif • Tempel Gemini API Key dulu ya Bro";
+    }
+  }
+
+  async function checkServer() {
+    updateKeyUI();
+    updateCacheStatsUI();
+  }
+
+  async function ensureApiKeySavedIfTyped() {
+    var k = (apiKeyInp.value || "").trim();
+    if (k.length < 15) {
+      updateKeyUI();
+      return hasServerApiKey;
+    }
+    try {
+      localStorage.setItem(KEY_STORAGE, k);
+      apiKeyInp.value = "";
+      updateKeyUI();
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  btnSaveKey.addEventListener("click", async function () {
+    var k = (apiKeyInp.value || "").trim();
+    if (k.length < 15) {
+      keySt.className = "key-st"; keySt.style.color = "#dc2626";
+      keySt.textContent = "❌ Tempel Gemini API Key yang valid dulu (diawali AIza...) dari aistudio.google.com.";
+      return;
+    }
+    btnSaveKey.disabled = true;
+    var ok = await ensureApiKeySavedIfTyped();
+    if (!ok) {
+      keySt.style.color = "#dc2626";
+      keySt.textContent = "❌ Browser memblokir localStorage. Buka di mode normal Chrome (bukan Incognito).";
+    }
+    btnSaveKey.disabled = false;
+  });
+
+  // --- IndexedDB Voice Over Cache (hemat kuota Gemini API & instan pas ulang!) ---
+  var IDB_NAME = "bsm_promo_vo_cache_v1";
+  var IDB_STORE = "clips";
+  var memCache = {};
+
+  function simpleHash(str) {
+    var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (var i = 0; i < str.length; i++) {
+      var ch = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (h2 >>> 0).toString(16) + "_" + (h1 >>> 0).toString(16);
+  }
+
+  function openVoDb() {
+    return new Promise(function (resolve) {
+      if (typeof indexedDB === "undefined") return resolve(null);
+      try {
+        var req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = function (e) {
+          var db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = function (e) { resolve(e.target.result); };
+        req.onerror = function () { resolve(null); };
+      } catch (e) { resolve(null); }
+    });
+  }
+
+  async function idbGet(key) {
+    if (memCache[key]) return memCache[key].slice(0);
+    var db = await openVoDb();
+    if (!db) return null;
+    return new Promise(function (resolve) {
+      try {
+        var tx = db.transaction(IDB_STORE, "readonly");
+        var req = tx.objectStore(IDB_STORE).get(key);
+        req.onsuccess = function () {
+          var val = req.result;
+          if (val && val.byteLength > 1000) { memCache[key] = val; resolve(val.slice(0)); }
+          else resolve(null);
+        };
+        req.onerror = function () { resolve(null); };
+      } catch (e) { resolve(null); }
+    });
+  }
+
+  async function idbSet(key, arrBuf) {
+    memCache[key] = arrBuf.slice(0);
+    var db = await openVoDb();
+    if (!db) return;
+    return new Promise(function (resolve) {
+      try {
+        var tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put(arrBuf, key);
+        tx.oncomplete = function () { updateCacheStatsUI(); resolve(); };
+        tx.onerror = function () { resolve(); };
+      } catch (e) { resolve(); }
+    });
+  }
+
+  async function updateCacheStatsUI() {
+    if (!voCacheInfo) return;
+    var db = await openVoDb();
+    if (!db) { voCacheInfo.textContent = "🎧 Cache Suara HP: Memori Sesi"; return; }
+    try {
+      var tx = db.transaction(IDB_STORE, "readonly");
+      var req = tx.objectStore(IDB_STORE).getAll();
+      req.onsuccess = function () {
+        var list = req.result || [];
+        var bytes = 0;
+        for (var i = 0; i < list.length; i++) bytes += (list[i] && list[i].byteLength) || 0;
+        var sz = bytes >= 1048576 ? ((bytes / 1048576).toFixed(2) + " MB") : (Math.round(bytes / 1024) + " KB");
+        voCacheInfo.textContent = "🎧 Cache Suara HP: " + list.length + " klip (" + sz + ")";
+      };
+    } catch (e) {}
+  }
+
+  if (btnClearVoCache) {
+    btnClearVoCache.addEventListener("click", async function () {
+      if (!confirm("Bersihkan cache suara VO di HP?\n(API Key tetap aman tersimpan!)")) return;
+      memCache = {};
+      var db = await openVoDb();
+      if (db) {
+        await new Promise(function (resolve) {
+          try {
+            var tx = db.transaction(IDB_STORE, "readwrite");
+            tx.objectStore(IDB_STORE).clear();
+            tx.oncomplete = resolve; tx.onerror = resolve;
+          } catch (e) { resolve(); }
+        });
+      }
+      updateCacheStatsUI();
+    });
+  }
+
+  // --- Direct Browser PCM-to-Trimmed-WAV Converter ---
+  function base64ToUint8(b64) {
+    var bin = atob(b64);
+    var len = bin.length;
+    var out = new Uint8Array(len);
+    for (var i = 0; i < len; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function pcmToTrimmedWavBuffer(pcmBytes, sampleRate) {
+    var dvIn = new DataView(pcmBytes.buffer, pcmBytes.byteOffset, pcmBytes.byteLength);
+    var n = Math.floor(pcmBytes.byteLength / 2);
+    var s0 = 0, s1 = n;
+    for (var i = 0; i < n; i++) {
+      if (Math.abs(dvIn.getInt16(i * 2, true)) > 200) { s0 = Math.max(0, i - 480); break; }
+    }
+    for (var j = n - 1; j > s0; j--) {
+      if (Math.abs(dvIn.getInt16(j * 2, true)) > 200) { s1 = Math.min(n, j + 1600); break; }
+    }
+    var trimmedLen = Math.max(0, (s1 - s0) * 2);
+    var out = new ArrayBuffer(44 + trimmedLen);
+    var dv = new DataView(out);
+    function wStr(off, s) { for (var k = 0; k < s.length; k++) dv.setUint8(off + k, s.charCodeAt(k)); }
+    wStr(0, "RIFF");
+    dv.setUint32(4, 36 + trimmedLen, true);
+    wStr(8, "WAVE");
+    wStr(12, "fmt ");
+    dv.setUint32(16, 16, true);
+    dv.setUint16(20, 1, true); // PCM
+    dv.setUint16(22, 1, true); // Mono
+    dv.setUint32(24, sampleRate, true);
+    dv.setUint32(28, sampleRate * 2, true);
+    dv.setUint16(32, 2, true);
+    dv.setUint16(34, 16, true);
+    wStr(36, "data");
+    dv.setUint32(40, trimmedLen, true);
+    if (trimmedLen > 0) new Uint8Array(out, 44).set(pcmBytes.subarray(s0 * 2, s1 * 2));
+    return out;
+  }
+
+  // --- Direct Browser Gemini REST Caller (with auto-retry on 429/503) ---
+  async function callGeminiDirect(model, payloadObj) {
+    var apiKey = getSavedApiKey();
+    if (!apiKey || apiKey.length < 15) throw new Error("Gemini API Key belum disimpan! Tempel dulu di kotak paling atas.");
+    var url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(apiKey);
+    var attempt = 0;
+    while (attempt < 2) {
+      attempt++;
+      var resp = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payloadObj)
+      });
+      if (resp.ok) return await resp.json();
+      var errTxt = "";
+      try {
+        var ej = await resp.json();
+        errTxt = (ej && ej.error && ej.error.message) ? ej.error.message : ("HTTP " + resp.status);
+      } catch (e) { errTxt = "HTTP " + resp.status; }
+      if ((resp.status === 429 || resp.status === 503) && attempt === 1) {
+        await new Promise(function (r) { setTimeout(r, 6000); });
+        continue;
+      }
+      throw new Error(errTxt);
+    }
+  }
+
+  async function synthGeminiDirect(text, voiceName, stylePrompt) {
+    var cleanText = String(text || "").trim();
+    if (!cleanText) throw new Error("Naskah VO kosong.");
+    var cKey = simpleHash("gemini|" + voiceName + "|" + stylePrompt + "|" + cleanText);
+    var cached = await idbGet(cKey);
+    if (cached) return cached;
+
+    var promptText =
+      "Ucapkan kalimat berikut dengan suara orang Indonesia yang " +
+      (stylePrompt || "ramah, lembut, hangat, dan sangat natural seperti orang Indonesia asli") +
+      ". Lafalkan istilah Inggris secara fasih dan natural seperti orang Indonesia, jangan dieja per huruf. Jangan tambahkan kata lain selain naskah ini:\n\n" +
+      cleanText;
+
+    var j = await callGeminiDirect("gemini-2.5-flash-preview-tts", {
+      contents: [{ parts: [{ text: promptText }] }],
+      generationConfig: {
+        responseModalities: ["AUDIO"],
+        speechConfig: {
+          voiceConfig: { prebuiltVoiceConfig: { voiceName: voiceName || "Sulafat" } }
+        }
+      }
+    });
+
+    var part = j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts && j.candidates[0].content.parts[0];
+    var inline = part && part.inlineData;
+    if (!inline || !inline.data) throw new Error("Respon Gemini tidak berisi audio.");
+    var pcm = base64ToUint8(inline.data);
+    var m = String(inline.mimeType || "").match(/rate=(\d+)/i);
+    var sr = m ? (parseInt(m[1], 10) || 24000) : 24000;
+    var wavBuf = pcmToTrimmedWavBuffer(pcm, sr);
+    await idbSet(cKey, wavBuf);
+    return wavBuf;
+  }
+
+  async function genAffiliateScriptDirect(category, details, durationSec, imgB64, imgMime) {
+    var targetWords = Math.max(18, Math.min(55, Math.round((durationSec || 15) * 2.25)));
+    var prompt =
+      "Kamu adalah kreator TikTok Affiliate fashion anak Indonesia yang sangat jago jualan dengan gaya ibu-ibu lembut, ramah, dan natural.\n" +
+      "Kategori produk: " + (category || "OOTD Anak") + "\n" +
+      "Detail dari penjual: " + (details || "lihat foto produk yang dilampirkan") + "\n" +
+      "Target durasi video: " + (durationSec || 15) + " detik.\n\n" +
+      "Buat output JSON valid SAJA tanpa markdown (kunci: voScript, caption):\n" +
+      "1. voScript: naskah voice over bahasa Indonesia santai lembut untuk Bunda (panjang TEPAT sekitar " + targetWords + " kata agar pas dibaca " + (durationSec || 15) + " detik, mulai dengan sapaan hangat seperti 'Bunda,...', sebutkan keunggulan visual/bahan produk, tutup dengan ajakan 'Yuk, cek keranjang kuning sekarang!'). Tanpa emoji, tanpa tanda kurung.\n" +
+      "2. caption: caption TikTok Affiliate menarik lengkap dengan emoji dan 8-10 hashtag OOTD anak Indonesia.";
+
+    var parts = [{ text: prompt }];
+    if (imgB64) parts.push({ inlineData: { mimeType: imgMime || "image/jpeg", data: imgB64 } });
+
+    var j = await callGeminiDirect("gemini-2.5-flash", {
+      contents: [{ parts: parts }],
+      generationConfig: { responseMimeType: "application/json" }
+    });
+    var rawTxt = j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts && j.candidates[0].content.parts[0] && j.candidates[0].content.parts[0].text;
+    if (!rawTxt) throw new Error("Gemini tidak mengembalikan naskah.");
+    return JSON.parse(rawTxt.replace(/^```json\s*/i, "").replace(/```$/i, "").trim());
+  }
+
+  checkServer();
+
+  // Tab Switching
+  var tabBtnApp = document.getElementById("tabBtnApp");
+  var tabBtnAff = document.getElementById("tabBtnAff");
+  var paneApp = document.getElementById("paneApp");
+  var paneAff = document.getElementById("paneAff");
+
+  tabBtnApp.addEventListener("click", function () {
+    if (typeof stopAff === "function") stopAff(true);
+    tabBtnApp.className = "st-tab active-app";
+    tabBtnAff.className = "st-tab";
+    paneApp.classList.add("show");
+    paneAff.classList.remove("show");
+  });
+  tabBtnAff.addEventListener("click", function () {
+    if (typeof stopApp === "function") stopApp(true);
+    tabBtnAff.className = "st-tab active-aff";
+    tabBtnApp.className = "st-tab";
+    paneAff.classList.add("show");
+    paneApp.classList.remove("show");
+    drawAffPoster();
+  });
+
+  // =========================================================================
+  // =========================================================================
+  // STUDIO 1: BUKU SAKU PRO V9.2 (3D ORBITAL — DYNAMIC VO-DRIVEN TIMELINE!)
+  // =========================================================================
+  // =========================================================================
+  var canvas = document.getElementById("stageApp");
+  var ctx = canvas.getContext("2d", { alpha: false });
+  var progApp = document.getElementById("progApp");
+  var sceneLblApp = document.getElementById("sceneLblApp");
+  var timeLblApp = document.getElementById("timeLblApp");
+  var ctaInput = document.getElementById("ctaApp");
+  var resApp = document.getElementById("resApp");
+  var audioApp = document.getElementById("audioApp");
+  var bgmBoxApp = document.getElementById("bgmBoxApp");
+  var bgmFileApp = document.getElementById("bgmFileApp");
+  var bgmInfoApp = document.getElementById("bgmInfoApp");
+  var btnPrevApp = document.getElementById("btnPrevApp");
+  var btnRendApp = document.getElementById("btnRendApp");
+  var btnStopApp = document.getElementById("btnStopApp");
+  var stApp = document.getElementById("stApp");
+  var voPresetApp = document.getElementById("voPresetApp");
+  var voDuckApp = document.getElementById("voDuckApp");
+  var btnGenVoApp = document.getElementById("btnGenVoApp");
+  var voBadgeApp = document.getElementById("voBadgeApp");
+  var voStApp = document.getElementById("voStApp");
+  var clipPillsApp = document.getElementById("clipPillsApp");
+  var voScriptWrapApp = document.getElementById("voScriptWrapApp");
+
+  var appRunning = false, appCancel = false, appRaf = null, appLiveAc = null;
+  var appCustomBgm = null, appCustomBgmName = "";
+
+  function setStApp(txt, cls) { stApp.innerHTML = txt; stApp.className = "status" + (cls ? " " + cls : ""); }
+  function setVoStApp(txt, cls) { voStApp.innerHTML = txt; voStApp.className = "status" + (cls ? " " + cls : ""); }
+
+  audioApp.addEventListener("change", function () { bgmBoxApp.classList.toggle("show", this.value === "custom"); });
+  bgmFileApp.addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) { appCustomBgm = null; bgmInfoApp.textContent = "Belum dipilih."; return; }
+    appCustomBgmName = f.name;
+    f.arrayBuffer().then(function (ab) { appCustomBgm = ab; bgmInfoApp.textContent = "✅ Siap: " + f.name; });
+  });
+
+  var APP_PRESETS = {
+    kore_muda:    { engine: "gemini", voice: "Kore",    style: "muda, ceria, antusias, energik, dan natural seperti kreator muda Indonesia yang excited merekomendasikan aplikasi keren", label: "Kore (Cewek Muda Ceria)" },
+    sulafat_muda: { engine: "gemini", voice: "Sulafat", style: "muda, ramah, ceria, antusias, dan sangat natural seperti wanita muda Indonesia", label: "Sulafat (Muda Ramah)" },
+    aoede_pro:    { engine: "gemini", voice: "Aoede",   style: "muda, elegan, hangat, dan meyakinkan seperti presenter teknologi Indonesia", label: "Aoede (Muda Elegan)" },
+    puck_cowok:   { engine: "gemini", voice: "Puck", style: "pria muda Indonesia yang sangat bersemangat, antusias, ramah, dan natural seperti kreator TikTok cowok yang excited", label: "Puck (Cowok Antusias)" }
+  };
+
+  var APP_SEGMENTS = [
+    { label: "Adegan 1 • Hook Pembuka", text: "Wah, keren banget sih! Akhirnya ada aplikasi pelaut selengkap ini, seratus persen offline di tengah laut!" },
+    { label: "Adegan 2 • Compass Error Pro", text: "Lihat deh, Compass Error Pro! Gak perlu repot buka Almanak tebal lagi. Masukin posisi, True Bearing, Auto Variasi, sampai Tabel ABC keluar dalam sepuluh detik!" },
+    { label: "Adegan 3 • Sunrise, Kiblat & Salat", text: "Mau ibadah di laut lepas tanpa sinyal dan GPS? Tenang, ada Sunrise, Sunset, Arah Kiblat, sampai jadwal salat lima waktu pakai rumus Almanak Nautika." },
+    { label: "Adegan 4 • Anchor Swing & Slip Kapal", text: "Pas mau labuh jangkar, langsung keluar Anchor Swing Circle, jarak aman kapal lain, dan peringatan Walk Back. Sekali balik, hitung Slip Kapal cuma lima detik!" },
+    { label: "Adegan 5 • Kamus 263 + UKP/PSC", text: "Plus Kamus dua ratus enam puluh tiga istilah maritim, materi UKP, Ceklis PSC, dan Mode Merah jaga malam!" },
+    { label: "Adegan 6 • Grand Finale & Chat Admin", text: "Sekali akses, update gratis selamanya! Yuk, langsung chat admin sekarang, satu menit langsung aktif!" }
+  ];
+
+  var appVoBytes = new Array(APP_SEGMENTS.length);
+  var appVoDurs = new Array(APP_SEGMENTS.length);
+  var STEP = PI / 4;
+  var act4FlipAt = 3.25;
+
+  // DYNAMIC TIMELINE: Automatically stretches EVERY scene so VO NEVER gets cut off!
+  var TL = null;
+  function rebuildAppTimeline() {
+    var d0 = appVoDurs[0] || 4.8;
+    var d1 = appVoDurs[1] || 8.2;
+    var d2 = appVoDurs[2] || 7.2;
+    var d3 = appVoDurs[3] || 7.8;
+    var d4 = appVoDurs[4] || 5.4;
+    var d5 = appVoDurs[5] || 4.8;
+
+    var vo0 = 0.25;
+    var act1End = Math.max(4.4, vo0 + d0 + 0.55);
+
+    // Act 2: Compass Error
+    var s1Start = act1End, s1Lock = s1Start + 1.35, s1DiveS = s1Lock + 0.35, s1DiveE = s1DiveS + 0.62;
+    var vo1 = s1DiveE + 0.12;
+    var a2OutS = vo1 + Math.max(5.2, d1 + 0.55), a2End = a2OutS + 0.75;
+
+    // Act 3: Sunrise & Salat
+    var s2Start = a2End, s2Lock = s2Start + 1.30, s2DiveS = s2Lock + 0.35, s2DiveE = s2DiveS + 0.62;
+    var vo2 = s2DiveE + 0.12;
+    var a3OutS = vo2 + Math.max(4.8, d2 + 0.55), a3End = a3OutS + 0.75;
+
+    // Act 4: Anchor Swing -> 3D Flip -> Slip Kapal
+    var s3Start = a3End, s3Lock = s3Start + 1.30, s3DiveS = s3Lock + 0.35, s3DiveE = s3DiveS + 0.62;
+    var vo3 = s3DiveE + 0.12;
+    var a4OutS = vo3 + Math.max(5.4, d3 + 0.55), a4End = a4OutS + 0.75;
+    act4FlipAt = Math.max(2.6, (a4OutS - s3DiveS) * 0.56);
+
+    // Act 5: Kamus 263
+    var s4Start = a4End, s4Lock = s4Start + 1.30, s4DiveS = s4Lock + 0.35, s4DiveE = s4DiveS + 0.62;
+    var vo4 = s4DiveE + 0.12;
+    var a5OutS = vo4 + Math.max(4.0, d4 + 0.55), a5End = a5OutS + 0.75;
+
+    // Act 6: Vortex -> Finale CTA
+    var vtxStart = a5End, vtxEnd = vtxStart + 1.50;
+    var vo5 = vtxEnd + 0.25;
+    var total = Math.ceil((vo5 + Math.max(3.6, d5 + 1.25)) * 10) / 10;
+
+    TL = {
+      voStarts: [vo0, vo1, vo2, vo3, vo4, vo5],
+      act1End: act1End,
+      s1: [s1Start, s1Lock, s1DiveS, s1DiveE, a2OutS, a2End],
+      s2: [s2Start, s2Lock, s2DiveS, s2DiveE, a3OutS, a3End],
+      s3: [s3Start, s3Lock, s3DiveS, s3DiveE, a4OutS, a4End],
+      s4: [s4Start, s4Lock, s4DiveS, s4DiveE, a5OutS, a5End],
+      vtx: [vtxStart, vtxEnd],
+      total: total,
+      flipAbs: s3DiveS + act4FlipAt
+    };
+    timeLblApp.textContent = "0.0s / " + TL.total.toFixed(1) + "s";
+  }
+  rebuildAppTimeline();
+
+  function getWheelRotation(t) {
+    if (t < TL.act1End) return lerp(0, 1.25 * TWO_PI, easeInOutCubic(seg(t, 0, TL.act1End)));
+    if (t < TL.s1[1])   return lerp(1.25 * TWO_PI, 3.0 * TWO_PI, easeOutQuart(seg(t, TL.s1[0], TL.s1[1])));
+    if (t < TL.s2[0])   return 3.0 * TWO_PI;
+    if (t < TL.s2[1])   return lerp(3.0 * TWO_PI, 4.0 * TWO_PI + 2 * STEP, easeOutQuart(seg(t, TL.s2[0], TL.s2[1])));
+    if (t < TL.s3[0])   return 4.0 * TWO_PI + 2 * STEP;
+    if (t < TL.s3[1])   return lerp(4.0 * TWO_PI + 2 * STEP, 5.0 * TWO_PI + 4 * STEP, easeOutQuart(seg(t, TL.s3[0], TL.s3[1])));
+    if (t < TL.s4[0])   return 5.0 * TWO_PI + 4 * STEP;
+    if (t < TL.s4[1])   return lerp(5.0 * TWO_PI + 4 * STEP, 6.0 * TWO_PI + 6 * STEP, easeOutQuart(seg(t, TL.s4[0], TL.s4[1])));
+    if (t < TL.vtx[0])  return 6.0 * TWO_PI + 6 * STEP;
+    return lerp(6.0 * TWO_PI + 6 * STEP, 9.5 * TWO_PI, easeInCubic(seg(t, TL.vtx[0], TL.vtx[1])));
+  }
+
+  // =========================================================================
+  // 8 ITEMS ON THE 3D ORBITAL FEATURE CAROUSEL
+  // =========================================================================
+  var WHEEL_ITEMS = [
+    { ico: "🧭", title: "COMPASS ERROR", sub: "Matahari + Tabel ABC", c1: "#0284c7", c2: "#f59e0b", tag: "TERLARIS #1" },
+    { ico: "💨", title: "TRUE WIND", sub: "Angin Sejati + Beaufort", c1: "#0ea5e9", c2: "#38bdf8", tag: "LOGBOOK" },
+    { ico: "🌅", title: "SUNRISE & SALAT", sub: "Almanak Tanpa GPS + Kiblat", c1: "#d97706", c2: "#10b981", tag: "TANPA GPS" },
+    { ico: "⚓", title: "HITUNG UKC", sub: "Static/Dynamic + Squat", c1: "#2563eb", c2: "#60a5fa", tag: "ALUR DANGKAL" },
+    { ico: "⛓️", title: "ANCHOR & SLIP", sub: "Swing Circle + Noon Report", c1: "#0369a1", c2: "#10b981", tag: "BARU V9.2" },
+    { ico: "🔦", title: "WOP & SUAR", sub: "ROT + Radar Horizon", c1: "#7c3aed", c2: "#a78bfa", tag: "OLAH GERAK" },
+    { ico: "📖", title: "KAMUS 263", sub: "Kadet ➔ Chief Officer", c1: "#b45309", c2: "#f59e0b", tag: "263 ISTILAH" },
+    { ico: "🎓", title: "UKP & PSC", sub: "Materi + Kuis + Mode Merah", c1: "#059669", c2: "#34d399", tag: "ALL-IN-ONE" }
+  ];
+
+
+  // =========================================================================
+  // DRAWING PRIMITIVES & LUXURY DAYLIGHT FUTURISTIC PALETTE
+  // =========================================================================
+  var MOTES = [];
+  for (var mi = 0; mi < 50; mi++) {
+    var sd = (mi + 11) * 7919 + 104729;
+    MOTES.push({
+      x: ((sd * 17) % 1000) / 1000,
+      y: ((sd * 31) % 1000) / 1000,
+      r: 2 + ((sd * 13) % 100) / 24,
+      sp: 0.016 + ((sd * 7) % 100) / 2000,
+      ph: (sd % 628) / 100
+    });
+  }
+
+  function rrect(c, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+
+  function drawGlassCard(x, y, w, h, r, bg, border, shadowCol) {
+    ctx.save();
+    ctx.shadowColor = shadowCol || "rgba(12, 74, 110, 0.16)";
+    ctx.shadowBlur = 32;
+    ctx.shadowOffsetY = 12;
+    rrect(ctx, x, y, w, h, r || 24);
+    ctx.fillStyle = bg || "rgba(255, 255, 255, 0.94)";
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
+    if (border) { ctx.lineWidth = 2.2; ctx.strokeStyle = border; ctx.stroke(); }
+    // Subtle crystal highlight across top
+    var topG = ctx.createLinearGradient(x, y, x, y + 48);
+    topG.addColorStop(0, "rgba(255,255,255,0.65)");
+    topG.addColorStop(1, "rgba(255,255,255,0)");
+    rrect(ctx, x + 2, y + 2, w - 4, Math.min(48, h - 4), r || 24);
+    ctx.fillStyle = topG;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawPill(cx, cy, txt, fontSize, bg, border, txtColor, padX, padY) {
+    ctx.save();
+    ctx.font = "900 " + fontSize + "px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    var tw = ctx.measureText(txt).width;
+    var w = tw + padX * 2, h = fontSize + padY * 2;
+    ctx.shadowColor = "rgba(12,74,110,0.14)";
+    ctx.shadowBlur = 14; ctx.shadowOffsetY = 5;
+    rrect(ctx, cx - w / 2, cy - h / 2, w, h, h / 2);
+    ctx.fillStyle = bg; ctx.fill();
+    ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    if (border) { ctx.lineWidth = 2; ctx.strokeStyle = border; ctx.stroke(); }
+    ctx.fillStyle = txtColor;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(txt, cx, cy + 1);
+    ctx.restore();
+  }
+
+  function goldGrad(x0, y0, x1, y1, t) {
+    var g = ctx.createLinearGradient(x0, y0, x1, y1);
+    var s = (Math.sin(t * 3.0) + 1) * 0.5;
+    g.addColorStop(0, "#92400e");
+    g.addColorStop(clamp(s * 0.45, 0.05, 0.42), "#d97706");
+    g.addColorStop(clamp(s * 0.45 + 0.18, 0.25, 0.72), "#fef08a");
+    g.addColorStop(clamp(s * 0.45 + 0.36, 0.55, 0.92), "#d97706");
+    g.addColorStop(1, "#78350f");
+    return g;
+  }
+
+  // Bright Futuristic Spatial Daylight Studio Environment (Pearl + Sky + Gold Beams + 3D Globe)
+  function drawFuturisticStudioBg(t, tint) {
+    var W = 720, H = 1280;
+    var g = ctx.createLinearGradient(0, 0, W * 0.5, H);
+    if (tint === "sunrise") {
+      g.addColorStop(0, "#fffbeb");
+      g.addColorStop(0.45, "#fef3c7");
+      g.addColorStop(1, "#e0f2fe");
+    } else if (tint === "ocean") {
+      g.addColorStop(0, "#e0f2fe");
+      g.addColorStop(0.5, "#f0f9ff");
+      g.addColorStop(1, "#ecfdf5");
+    } else if (tint === "gold") {
+      g.addColorStop(0, "#ffffff");
+      g.addColorStop(0.5, "#fffbeb");
+      g.addColorStop(1, "#e0f2fe");
+    } else {
+      g.addColorStop(0, "#ffffff");
+      g.addColorStop(0.45, "#e0f2fe");
+      g.addColorStop(0.82, "#f0f9ff");
+      g.addColorStop(1, "#fef3c7");
+    }
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // Volumetric rotating sunlight beams
+    ctx.save();
+    ctx.translate(W / 2, H * 0.42);
+    ctx.rotate(t * 0.10);
+    for (var i = 0; i < 12; i++) {
+      var a = (i / 12) * TWO_PI;
+      var rg = ctx.createRadialGradient(0, 0, 20, 0, 0, 680);
+      rg.addColorStop(0, tint === "sunrise" ? "rgba(251,191,36,0.20)" : "rgba(56,189,248,0.14)");
+      rg.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = rg;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 680, a - 0.08, a + 0.08); ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // Subtle futuristic 3D Wireframe Meridian Globe in background
+    draw3DWireframeGlobe(W / 2, H * 0.48, 290, t * 0.35, tint === "sunrise" ? "rgba(217,119,6,0.12)" : "rgba(2,132,199,0.11)");
+
+    // Floating crystalline light motes
+    ctx.save();
+    for (var m = 0; m < MOTES.length; m++) {
+      var p = MOTES[m];
+      var py = ((p.y - t * p.sp) % 1 + 1) % 1;
+      var px = p.x + Math.sin(t * 1.1 + p.ph) * 0.025;
+      var al = 0.22 + 0.38 * Math.abs(Math.sin(t * 2.1 + p.ph));
+      ctx.fillStyle = m % 2 === 0 ? ("rgba(245,158,11," + al.toFixed(2) + ")") : ("rgba(2,132,199," + al.toFixed(2) + ")");
+      ctx.beginPath(); ctx.arc(px * W, py * H, p.r, 0, TWO_PI); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function draw3DWireframeGlobe(cx, cy, R, rotY, strokeCol) {
+    ctx.save();
+    ctx.strokeStyle = strokeCol;
+    ctx.lineWidth = 1.4;
+    // Outer ring
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, TWO_PI); ctx.stroke();
+    // Latitude rings (projected with 18 deg tilt)
+    var tilt = 0.28;
+    for (var lat = -60; lat <= 60; lat += 30) {
+      var lr = lat * PI / 180;
+      var rLat = R * Math.cos(lr);
+      var yLat = cy + R * Math.sin(lr) * Math.cos(tilt);
+      ctx.beginPath();
+      ctx.ellipse(cx, yLat, rLat, Math.max(2, rLat * Math.sin(tilt)), 0, 0, TWO_PI);
+      ctx.stroke();
+    }
+    // Rotating Longitude meridians
+    for (var lon = 0; lon < 6; lon++) {
+      var la = rotY + (lon / 6) * PI;
+      var rx = Math.abs(Math.cos(la)) * R;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, Math.max(2, rx), R, 0, 0, TWO_PI);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // THE STAR MECHANIC: TRUE 3D SPATIAL ORBITAL FEATURE CAROUSEL!
+  // =========================================================================
+  function draw3DOrbitalCarousel(t, wheelRot, radiusScale, centerY, lockTargetIdx, lockPulse, zoomTargetIdx, zoomFactor) {
+    var W = 720;
+    var rx = 265 * radiusScale;
+    var rz = 230 * radiusScale;
+    var cy = centerY;
+
+    // Glowing holographic orbital track pedestal underneath the 3D carousel
+    ctx.save();
+    ctx.strokeStyle = "rgba(2, 132, 199, " + (0.28 * clamp(radiusScale, 0, 1)).toFixed(2) + ")";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.ellipse(W / 2, cy + 165, rx * 1.12, 54 * radiusScale, 0, 0, TWO_PI);
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(245, 158, 11, " + (0.42 * clamp(radiusScale, 0, 1)).toFixed(2) + ")";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([12, 8]);
+    ctx.beginPath();
+    ctx.ellipse(W / 2, cy + 165, rx * 0.85, 38 * radiusScale, 0, 0, TWO_PI);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    // Compute 3D positions & sort back-to-front (Painter's Algorithm!)
+    var projected = [];
+    for (var i = 0; i < WHEEL_ITEMS.length; i++) {
+      var ang = i * STEP - wheelRot;
+      var x3d = Math.sin(ang) * rx;
+      var z3d = Math.cos(ang) * rz; // +rz is front closest to viewer
+      var persp = 760 / (760 - z3d);
+      var px = W / 2 + x3d * persp;
+      var py = cy + z3d * 0.17 * persp;
+      projected.push({ i: i, item: WHEEL_ITEMS[i], ang: ang, x3d: x3d, z3d: z3d, persp: persp, px: px, py: py });
+    }
+    projected.sort(function (a, b) { return a.z3d - b.z3d; });
+
+    for (var k = 0; k < projected.length; k++) {
+      var p = projected[k];
+      var isLocked = (p.i === lockTargetIdx);
+      var isZooming = (p.i === zoomTargetIdx && zoomFactor > 0.001);
+
+      // Depth-based alpha & scale
+      var depthNorm = clamp((p.z3d + rz) / (2 * rz + 0.001), 0, 1); // 0=back, 1=front
+      var cardScale = p.persp * 0.88;
+      var alpha = lerp(0.38, 1.0, depthNorm);
+
+      // When camera dives INTO zoomTargetIdx, other cards fade out & spread away!
+      var drawX = p.px, drawY = p.py;
+      if (zoomTargetIdx !== -1 && zoomFactor > 0.001) {
+        if (isZooming) {
+          drawX = lerp(p.px, W / 2, zoomFactor);
+          drawY = lerp(p.py, 640, zoomFactor);
+          cardScale = lerp(cardScale, 4.6, zoomFactor);
+          alpha = 1.0 - Math.max(0, (zoomFactor - 0.72) / 0.28);
+        } else {
+          drawX = p.px + (p.px - W / 2) * zoomFactor * 1.4;
+          alpha *= (1 - clamp(zoomFactor * 1.6, 0, 1));
+        }
+      }
+      if (alpha <= 0.01) continue;
+
+      var cw = 216, ch = 264;
+      ctx.save();
+      ctx.globalAlpha = clamp(alpha, 0, 1);
+      ctx.translate(drawX, drawY);
+      var extraPop = isLocked ? (1 + lockPulse * 0.14) : 1;
+      ctx.scale(cardScale * extraPop, cardScale * extraPop);
+
+      // Futuristic Glass Card
+      var glowCol = isLocked ? "rgba(245, 158, 11, 0.55)" : "rgba(2, 132, 199, 0.22)";
+      var borderCol = isLocked ? "#f59e0b" : (depthNorm > 0.75 ? p.item.c1 : "#cbd5e1");
+      drawGlassCard(-cw / 2, -ch / 2, cw, ch, 26, "#ffffff", borderCol, glowCol);
+
+      // Top colored chrome bar
+      rrect(ctx, -cw / 2 + 8, -ch / 2 + 8, cw - 16, 46, 18);
+      var barG = ctx.createLinearGradient(-cw / 2, -ch / 2, cw / 2, -ch / 2);
+      barG.addColorStop(0, p.item.c1);
+      barG.addColorStop(1, p.item.c2);
+      ctx.fillStyle = barG; ctx.fill();
+
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 13px -apple-system, sans-serif";
+      ctx.fillText(p.item.tag, 0, -ch / 2 + 32);
+
+      // Big 3D glossy emblem circle
+      ctx.beginPath(); ctx.arc(0, -16, 46, 0, TWO_PI);
+      ctx.fillStyle = isLocked ? "#fffbeb" : "#f0f9ff"; ctx.fill();
+      ctx.lineWidth = 2.5; ctx.strokeStyle = isLocked ? "#f59e0b" : p.item.c1; ctx.stroke();
+
+      ctx.font = "900 50px -apple-system, sans-serif";
+      ctx.fillText(p.item.ico, 0, -14);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "900 19px -apple-system, sans-serif";
+      ctx.fillText(p.item.title, 0, 56);
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "700 13.5px -apple-system, sans-serif";
+      ctx.fillText(p.item.sub, 0, 82);
+
+      // Futuristic Laser Target Reticle Brackets when LOCKED ("TUNG!")
+      if (isLocked && lockPulse > 0.05 && !isZooming) {
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 4;
+        var br = 12, ox = cw / 2 + 10, oy = ch / 2 + 10;
+        // 4 corner brackets
+        [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function (s) {
+          ctx.beginPath();
+          ctx.moveTo(s[0] * ox, s[1] * (oy - br - 10));
+          ctx.lineTo(s[0] * ox, s[1] * oy);
+          ctx.lineTo(s[0] * (ox - br - 10), s[1] * oy);
+          ctx.stroke();
+        });
+      }
+
+      ctx.restore();
+    }
+  }
+
+
+
+  // =========================================================================
+  // LUXURY 3D COMPASS ROSE HELPER (FOR INSIDE COMPASS ERROR SCENE)
+  // =========================================================================
+  function drawMiniBrassCompass(cx, cy, R, rotDeg, sunDeg, t) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    var bezG = ctx.createLinearGradient(-R, -R, R, R);
+    bezG.addColorStop(0, "#fef3c7"); bezG.addColorStop(0.3, "#f59e0b");
+    bezG.addColorStop(0.6, "#b45309"); bezG.addColorStop(1, "#fef08a");
+    ctx.shadowColor = "rgba(12,74,110,0.22)"; ctx.shadowBlur = 32; ctx.shadowOffsetY = 10;
+    ctx.beginPath(); ctx.arc(0, 0, R, 0, TWO_PI); ctx.fillStyle = bezG; ctx.fill();
+    ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+
+    ctx.beginPath(); ctx.arc(0, 0, R * 0.88, 0, TWO_PI); ctx.fillStyle = "#0c4a6e"; ctx.fill();
+    ctx.beginPath(); ctx.arc(0, 0, R * 0.82, 0, TWO_PI); ctx.fillStyle = "#ffffff"; ctx.fill();
+
+    ctx.save();
+    ctx.rotate(rotDeg * PI / 180);
+    for (var d = 0; d < 72; d++) {
+      var a = (d / 72) * TWO_PI;
+      var maj = d % 18 === 0;
+      ctx.strokeStyle = maj ? "#0c4a6e" : (d % 6 === 0 ? "#d97706" : "#94a3b8");
+      ctx.lineWidth = maj ? 3 : 1.4;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * R * (maj ? 0.65 : 0.74), Math.sin(a) * R * (maj ? 0.65 : 0.74));
+      ctx.lineTo(Math.cos(a) * R * 0.80, Math.sin(a) * R * 0.80);
+      ctx.stroke();
+    }
+    // 8-point star
+    for (var s = 0; s < 8; s++) {
+      var sa = (s / 8) * TWO_PI - PI / 2;
+      var len = s % 2 === 0 ? R * 0.54 : R * 0.36;
+      var wid = s % 2 === 0 ? R * 0.11 : R * 0.065;
+      ctx.beginPath(); ctx.moveTo(0, 0);
+      ctx.lineTo(Math.cos(sa) * len, Math.sin(sa) * len);
+      ctx.lineTo(Math.cos(sa + 0.35) * wid, Math.sin(sa + 0.35) * wid);
+      ctx.closePath();
+      ctx.fillStyle = s === 0 ? "#dc2626" : (s % 2 === 0 ? "#0284c7" : "#f59e0b");
+      ctx.fill();
+      ctx.beginPath(); ctx.moveTo(0, 0);
+      ctx.lineTo(Math.cos(sa) * len, Math.sin(sa) * len);
+      ctx.lineTo(Math.cos(sa - 0.35) * wid, Math.sin(sa - 0.35) * wid);
+      ctx.closePath();
+      ctx.fillStyle = s === 0 ? "#991b1b" : (s % 2 === 0 ? "#0c4a6e" : "#b45309");
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // Sun Sight Laser Beam
+    var ba = (sunDeg - 90) * PI / 180;
+    ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(ba) * R * 1.12, Math.sin(ba) * R * 1.12); ctx.stroke();
+    var sx = Math.cos(ba) * R * 1.04, sy = Math.sin(ba) * R * 1.04;
+    ctx.save();
+    ctx.shadowColor = "#f59e0b"; ctx.shadowBlur = 22;
+    ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.arc(sx, sy, 16, 0, TWO_PI); ctx.fill();
+    ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(sx, sy, 8, 0, TWO_PI); ctx.fill();
+    ctx.restore();
+
+    ctx.beginPath(); ctx.arc(0, 0, R * 0.10, 0, TWO_PI); ctx.fillStyle = bezG; ctx.fill();
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // FEATURE DETAIL INTERIORS (CALLED INSIDE CAMERA ZOOM-IN!)
+  // =========================================================================
+
+  // INTERIOR 1: COMPASS ERROR PRO (t = 6.2 -> 14.0s)
+  function drawInteriorCompass(lt, t) {
+    var W = 720;
+    drawFuturisticStudioBg(t, "gold");
+
+    // Top bar
+    var hIn = easeOutCubic(seg(lt, 0.0, 0.45));
+    ctx.save();
+    ctx.globalAlpha = hIn;
+    ctx.translate(W / 2, 92 + (1 - hIn) * -20);
+    drawPill(0, 0, "🧭 FITUR TERLARIS #1 • TERPILIH!", 19, "#0c4a6e", "#f59e0b", "#fef08a", 22, 9);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#0f172a"; ctx.font = "900 46px -apple-system, sans-serif";
+    ctx.fillText("COMPASS ERROR PRO", 0, 56);
+    ctx.fillStyle = "#0284c7"; ctx.font = "800 21px -apple-system, sans-serif";
+    ctx.fillText("Azimuth Matahari Live + WMM2025 + Tabel ABC", 0, 92);
+    ctx.restore();
+
+    // Sweeping 3D Compass Sighting HUD
+    var sunDeg = lerp(42, 114.5, easeInOutCubic(seg(lt, 0.4, 3.0)));
+    drawMiniBrassCompass(W / 2, 415, 175, lerp(-25, 0, easeOutCubic(seg(lt, 0, 1.2))), sunDeg, t);
+
+    // Floating Zn Lock Badge
+    var lIn = easeOutBack(seg(lt, 1.4, 2.0));
+    if (lIn > 0) {
+      ctx.save();
+      ctx.translate(W / 2 + 165, 515);
+      ctx.scale(lIn, lIn);
+      drawPill(0, 0, "☀️ Zn " + sunDeg.toFixed(1) + "° T", 21, "#0c4a6e", "#fbbf24", "#fef08a", 18, 10);
+      ctx.restore();
+    }
+
+    // Floating Futuristic Telemetry Glass Panel
+    var cIn = easeOutBack(seg(lt, 0.8, 1.45));
+    if (cIn > 0) {
+      ctx.save();
+      ctx.globalAlpha = clamp(cIn, 0, 1);
+      ctx.translate(W / 2, 865 + (1 - cIn) * 55);
+      drawGlassCard(-316, -210, 632, 420, 28, "rgba(255,255,255,0.96)", "#0284c7", "rgba(2,132,199,0.18)");
+
+      // Top Royal Header Band
+      rrect(ctx, -316, -210, 632, 86, 28);
+      var bG = ctx.createLinearGradient(-316, -210, 316, -124);
+      bG.addColorStop(0, "#0c4a6e"); bG.addColorStop(1, "#0284c7");
+      ctx.fillStyle = bG; ctx.fill();
+      ctx.fillRect(-316, -154, 632, 30);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#bae6fd"; ctx.font = "800 15px ui-monospace, monospace";
+      ctx.fillText("AKURAT s/d TAHUN 2100 • 100% OFFLINE ANJUNGAN", -286, -176);
+      ctx.fillStyle = "#fef08a"; ctx.font = "900 32px -apple-system, sans-serif";
+      ctx.fillText("GE: 0.5° LOW (E)  •  DEV: 0.7° W", -286, -138);
+
+      var cells = [
+        { k: "AUTO VARIASI (WMM2025)", v: "0.8° E (±0.3°)", c: "#059669", d: 1.5 },
+        { k: "COMPARE HEADING", v: "Auto Tanpa ke Atas!", c: "#d97706", d: 2.1 },
+        { k: "TOMBOL GESER & GPS", v: "±0.1° & GPS 30 dtk", c: "#0284c7", d: 2.7 },
+        { k: "CORET-CORETAN MANUAL", v: "Rumus Tabel ABC", c: "#0c4a6e", d: 3.3 }
+      ];
+      for (var i = 0; i < 4; i++) {
+        var ck = easeOutBack(seg(lt, cells[i].d, cells[i].d + 0.4));
+        if (ck <= 0) continue;
+        var col = i % 2, row = Math.floor(i / 2);
+        var cx = -286 + col * 294, cy = -100 + row * 106;
+        ctx.save();
+        ctx.globalAlpha = clamp(ck, 0, 1);
+        ctx.translate(cx + 139, cy + 44);
+        ctx.scale(0.9 + ck * 0.1, 0.9 + ck * 0.1);
+        rrect(ctx, -139, -44, 278, 88, 16);
+        ctx.fillStyle = "#f8fafc"; ctx.fill();
+        ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#64748b"; ctx.font = "800 13px -apple-system, sans-serif";
+        ctx.fillText(cells[i].k, -122, -14);
+        ctx.fillStyle = cells[i].c; ctx.font = "900 21px -apple-system, sans-serif";
+        ctx.fillText(cells[i].v, -122, 20);
+        ctx.restore();
+      }
+
+      // Formula highlight strip
+      rrect(ctx, -286, 120, 572, 66, 15);
+      ctx.fillStyle = "#fffbeb"; ctx.fill();
+      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#92400e"; ctx.font = "900 17.5px ui-monospace, monospace";
+      ctx.fillText("A = tan(Lat)÷tan(P) • B = tan(Dec)÷sin(P) • C = A±B", 0, 146);
+      ctx.fillStyle = "#0369a1"; ctx.font = "800 15.5px -apple-system, sans-serif";
+      ctx.fillText("📋 1-Klik Salin Ringkasan Siap Logbook!", 0, 170);
+      ctx.restore();
+    }
+
+    drawPill(W / 2, 1168, "🧭 10 Detik Beres Tanpa Buka Buku Almanak Tebal!", 21, "#0c4a6e", "#f59e0b", "#ffffff", 24, 13);
+  }
+
+  // INTERIOR 2: SUNRISE, KIBLAT & JADWAL SALAT (t = 16.0 -> 23.0s)
+  function drawInteriorSunrise(lt, t) {
+    var W = 720;
+    drawFuturisticStudioBg(t, "sunrise");
+
+    var hIn = easeOutCubic(seg(lt, 0.0, 0.45));
+    ctx.save();
+    ctx.globalAlpha = hIn;
+    ctx.translate(W / 2, 92 + (1 - hIn) * -20);
+    drawPill(0, 0, "🕌 FITUR UNGGULAN #2 • 100% TANPA GPS", 19, "#065f46", "#fbbf24", "#fef08a", 22, 9);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#0f172a"; ctx.font = "900 44px -apple-system, sans-serif";
+    ctx.fillText("SUNRISE, KIBLAT & SALAT", 0, 56);
+    ctx.fillStyle = "#b45309"; ctx.font = "800 21px -apple-system, sans-serif";
+    ctx.fillText("Cukup Ketik Lintang & Bujur ECDIS — Langsung Jadi!", 0, 92);
+    ctx.restore();
+
+    // Sun Orbital Arc + Kiblat Card
+    drawGlassCard(44, 240, 632, 318, 28, "rgba(255,255,255,0.96)", "#f59e0b", "rgba(217,119,6,0.18)");
+    var sp = easeOutCubic(seg(lt, 0.25, 2.3));
+    var aCx = W / 2, aCy = 418, aR = 132;
+
+    ctx.save();
+    ctx.setLineDash([7, 6]); ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(aCx, aCy, aR, PI, 0); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = "#0284c7"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(86, aCy); ctx.lineTo(W - 86, aCy); ctx.stroke();
+
+    var sAng = PI + sp * PI * 0.72;
+    var sx = aCx + Math.cos(sAng) * aR, sy = aCy + Math.sin(sAng) * aR;
+    ctx.shadowColor = "#f59e0b"; ctx.shadowBlur = 24;
+    ctx.fillStyle = "#f59e0b"; ctx.beginPath(); ctx.arc(sx, sy, 22, 0, TWO_PI); ctx.fill();
+    ctx.fillStyle = "#fef08a"; ctx.beginPath(); ctx.arc(sx, sy, 12, 0, TWO_PI); ctx.fill();
+    ctx.restore();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#64748b"; ctx.font = "800 14px -apple-system, sans-serif";
+    ctx.fillText("🌅 SUNRISE (TERBIT)", 76, 290);
+    ctx.fillStyle = "#b45309"; ctx.font = "900 44px -apple-system, sans-serif";
+    ctx.fillText("05:40", 76, 338);
+    ctx.fillStyle = "#0284c7"; ctx.font = "800 14px ui-monospace, monospace";
+    ctx.fillText("UTC 21:40 • Zn 112°", 76, 364);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#64748b"; ctx.font = "800 14px -apple-system, sans-serif";
+    ctx.fillText("SUNSET (BENAM) 🌇", W - 76, 290);
+    ctx.fillStyle = "#b45309"; ctx.font = "900 44px -apple-system, sans-serif";
+    ctx.fillText("17:43", W - 76, 338);
+    ctx.fillStyle = "#0284c7"; ctx.font = "800 14px ui-monospace, monospace";
+    ctx.fillText("UTC 09:43 • Zn 248°", W - 76, 364);
+
+    // Emerald Kiblat Banner
+    rrect(ctx, 76, 448, 568, 82, 18);
+    var kbG = ctx.createLinearGradient(76, 448, 644, 530);
+    kbG.addColorStop(0, "#065f46"); kbG.addColorStop(1, "#047857");
+    ctx.fillStyle = kbG; ctx.fill();
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#a7f3d0"; ctx.font = "800 14px -apple-system, sans-serif";
+    ctx.fillText("🕋 ARAH KIBLAT SEJATI & STAR SIGHT TWILIGHT", 100, 478);
+    ctx.fillStyle = "#fef08a"; ctx.font = "900 26px -apple-system, sans-serif";
+    ctx.fillText("291.4° T (WNW)  •  ⭐ Twilight 04:50", 100, 512);
+
+    // Rotating Golden Kiblat Needle
+    var kRot = easeOutBack(seg(lt, 0.8, 1.9));
+    ctx.save();
+    ctx.translate(604, 489);
+    ctx.beginPath(); ctx.arc(0, 0, 28, 0, TWO_PI);
+    ctx.fillStyle = "#ffffff"; ctx.fill();
+    ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 3; ctx.stroke();
+    ctx.rotate(lerp(-PI / 2, (291.4 - 90) * PI / 180, kRot));
+    ctx.fillStyle = "#065f46";
+    ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(-9, -6); ctx.lineTo(-5, 0); ctx.lineTo(-9, 6); ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // 6 Crystal Flip-Clock Prayer Cards
+    var prayers = [
+      { k: "IMSAK", v: "04:15", c: "#475569", d: 1.4 },
+      { k: "SUBUH", v: "04:25", c: "#065f46", d: 1.65 },
+      { k: "ZUHUR", v: "11:43", c: "#065f46", d: 1.9 },
+      { k: "ASAR", v: "14:28", c: "#065f46", d: 2.15 },
+      { k: "MAGRIB", v: "17:45", c: "#b45309", d: 2.4 },
+      { k: "ISYA", v: "18:53", c: "#0c4a6e", d: 2.65 }
+    ];
+    var pw3 = 198, ph3 = 122, pGap = 18, px0 = 44, py0 = 602;
+    for (var i = 0; i < 6; i++) {
+      var pk = easeOutBack(seg(lt, prayers[i].d, prayers[i].d + 0.45));
+      if (pk <= 0) continue;
+      var col = i % 3, row = Math.floor(i / 3);
+      var cx = px0 + col * (pw3 + pGap) + pw3 / 2;
+      var cy = py0 + row * (ph3 + 18) + ph3 / 2;
+      ctx.save();
+      ctx.globalAlpha = clamp(pk, 0, 1);
+      ctx.translate(cx, cy);
+      ctx.scale(1, Math.max(0.05, pk)); // vertical flip-clock reveal!
+      drawGlassCard(-pw3 / 2, -ph3 / 2, pw3, ph3, 20, "#ffffff", i === 4 ? "#f59e0b" : "#34d399", "rgba(6,95,70,0.12)");
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#64748b"; ctx.font = "900 15px -apple-system, sans-serif";
+      ctx.fillText(prayers[i].k, 0, -22);
+      ctx.fillStyle = prayers[i].c; ctx.font = "900 38px -apple-system, sans-serif";
+      ctx.fillText(prayers[i].v, 0, 22);
+      ctx.restore();
+    }
+
+    // Manual Almanac Formula Card
+    drawGlassCard(44, 920, 632, 136, 24, "#ffffff", "#10b981", "rgba(6,95,70,0.12)");
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#065f46"; ctx.font = "900 22px -apple-system, sans-serif";
+    ctx.fillText("📐 LENGKAP CORET-CORETAN ALMANAK NAUTIKA", W / 2, 962);
+    ctx.fillStyle = "#334155"; ctx.font = "800 18px ui-monospace, monospace";
+    ctx.fillText("LMT 05:47 − Kor. Bujur 08:08 + UTC+8 = 05:40", W / 2, 1000);
+    ctx.fillStyle = "#0284c7"; ctx.font = "800 16px -apple-system, sans-serif";
+    ctx.fillText("📋 1-Klik Salin Jadwal Salat Siap Tempel di Mess Hall!", W / 2, 1032);
+
+    drawPill(W / 2, 1168, "🕌 2 Mode: Selisih Menit & Sudut Matahari Kemenag RI", 20, "#065f46", "#fbbf24", "#ffffff", 22, 13);
+  }
+
+  // INTERIOR 3: 3D PERSPECTIVE ANCHOR SWING + 3D FLIP TO SLIP KAPAL (t = 25.0 -> 32.0s)
+  function drawInteriorAnchorSlip(lt, t) {
+    var W = 720;
+    drawFuturisticStudioBg(t, "ocean");
+
+    // 3D horizontal flip transition between Anchor (lt < 3.5s) and Slip (lt >= 3.5s)!
+    var fStart = (typeof act4FlipAt === 'number' && act4FlipAt > 2.2) ? act4FlipAt : 3.25;
+    var flipP = easeInOutCubic(seg(lt, fStart, fStart + 0.70));
+    var showSlip = flipP >= 0.5;
+    var flipSX = Math.max(0.03, Math.abs(Math.cos(flipP * PI)));
+
+    // Header updates dynamically on flip!
+    ctx.save();
+    ctx.translate(W / 2, 92);
+    drawPill(0, 0, showSlip ? "⚙️ NOON REPORT HARIAN • BARU V9.2" : "⛓️ LABUH JANGKAR AMAN • BARU V9.2", 19, "#0c4a6e", "#fbbf24", "#fef08a", 22, 9);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#0f172a"; ctx.font = "900 44px -apple-system, sans-serif";
+    ctx.fillText(showSlip ? "PROPELLER SLIP KAPAL" : "ANCHOR SWING CIRCLE", 0, 56);
+    ctx.fillStyle = "#0284c7"; ctx.font = "800 21px -apple-system, sans-serif";
+    ctx.fillText(showSlip ? "Input RPM / Rev Counter — Hasil & Analisis 5 Detik!" : "Simulasi 3D Radius Putar • Walk Back • Jarak Kapal Lain", 0, 92);
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(W / 2, 675);
+    ctx.scale(flipSX, 1);
+
+    if (!showSlip) {
+      // === FRONT SIDE: 3D TILTED PERSPECTIVE OCEAN SWING CIRCLE ===
+      drawGlassCard(-318, -425, 636, 850, 30, "rgba(255,255,255,0.96)", "#0284c7", "rgba(2,132,199,0.20)");
+
+      // 3D Perspective Sea Viewport
+      rrect(ctx, -296, -402, 592, 430, 22);
+      var seaG = ctx.createLinearGradient(0, -402, 0, 28);
+      seaG.addColorStop(0, "#bae6fd"); seaG.addColorStop(1, "#e0f2fe");
+      ctx.fillStyle = seaG; ctx.fill();
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2; ctx.stroke();
+
+      // Tilted 3D Perspective Water Grid Lines
+      ctx.save();
+      rrect(ctx, -296, -402, 592, 430, 22); ctx.clip();
+      ctx.strokeStyle = "rgba(2,132,199,0.16)"; ctx.lineWidth = 1.2;
+      for (var gx = -5; gx <= 5; gx++) {
+        ctx.beginPath(); ctx.moveTo(gx * 55, -402); ctx.lineTo(gx * 135, 28); ctx.stroke();
+      }
+      for (var gy = 0; gy < 7; gy++) {
+        var yy = -380 + Math.pow(gy / 6, 1.45) * 400;
+        ctx.beginPath(); ctx.moveTo(-296, yy); ctx.lineTo(296, yy); ctx.stroke();
+      }
+
+      // 3D Isometric-Tilted Own Ship Swing Ring + Other Ship Ring!
+      var ownX = -95, ownY = -165, ownRx = 148, ownRy = 76;
+      var othX = 165, othY = -215, othRx = 92, othRy = 48;
+      var grow = easeOutCubic(seg(lt, 0.2, 1.0));
+
+      // Own 3D glowing ring
+      ctx.beginPath(); ctx.ellipse(ownX, ownY, ownRx * grow, ownRy * grow, 0, 0, TWO_PI);
+      ctx.fillStyle = "rgba(2,132,199,0.16)"; ctx.fill();
+      ctx.save(); ctx.setLineDash([8, 6]); ctx.strokeStyle = "#0284c7"; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
+
+      // Inner Pythagoras ring
+      ctx.beginPath(); ctx.ellipse(ownX, ownY, ownRx * 0.88 * grow, ownRy * 0.88 * grow, 0, 0, TWO_PI);
+      ctx.strokeStyle = "rgba(245,158,11,0.65)"; ctx.lineWidth = 1.8; ctx.stroke();
+
+      // Swinging 3D Ship on Golden Anchor Chain
+      var swA = -0.35 + Math.sin(lt * 1.9) * 0.85;
+      var bowX = ownX + Math.cos(swA) * 60, bowY = ownY + Math.sin(swA) * 32;
+      var stnX = ownX + Math.cos(swA) * 124, stnY = ownY + Math.sin(swA) * 65;
+
+      ctx.strokeStyle = "#d97706"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(ownX, ownY); ctx.lineTo(bowX, bowY); ctx.stroke();
+
+      // Own Ship 3D Top Hull
+      ctx.save();
+      ctx.translate((bowX + stnX) / 2, (bowY + stnY) / 2);
+      ctx.rotate(Math.atan2(stnY - bowY, stnX - bowX));
+      ctx.shadowColor = "rgba(12,74,110,0.35)"; ctx.shadowBlur = 14; ctx.shadowOffsetY = 8;
+      ctx.fillStyle = "#0c4a6e";
+      ctx.beginPath(); ctx.moveTo(-34, 0); ctx.lineTo(-14, -14); ctx.lineTo(30, -14); ctx.lineTo(30, 14); ctx.lineTo(-14, 14); ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(10, -9, 13, 18); // Bridge block
+      ctx.restore();
+
+      // Golden Anchor Point
+      ctx.fillStyle = "#f59e0b"; ctx.beginPath(); ctx.arc(ownX, ownY, 8, 0, TWO_PI); ctx.fill();
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.5; ctx.stroke();
+
+      // Neighbor Ship 3D Circle + Safe Distance Beam
+      ctx.beginPath(); ctx.ellipse(othX, othY, othRx * grow, othRy * grow, 0, 0, TWO_PI);
+      ctx.fillStyle = "rgba(245,158,11,0.14)"; ctx.fill();
+      ctx.save(); ctx.setLineDash([6, 5]); ctx.strokeStyle = "#d97706"; ctx.lineWidth = 2.2; ctx.stroke(); ctx.restore();
+      ctx.fillStyle = "#d97706"; ctx.beginPath(); ctx.arc(othX, othY, 6, 0, TWO_PI); ctx.fill();
+
+      // Clearance laser beam
+      ctx.strokeStyle = "#059669"; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(ownX, ownY); ctx.lineTo(othX, othY); ctx.stroke();
+      drawPill((ownX + othX) / 2, -290, "🚢 JARAK AMAN: 4.1–4.6 CABLE", 16, "#059669", "#ffffff", "#ffffff", 16, 8);
+      ctx.restore();
+
+      // Data Readout Cards below 3D Sea
+      var metrics = [
+        { k: "RADIUS AMAN (VRM)", v: "355 m (1.92 Cb)", c: "#0c4a6e" },
+        { k: "ADMIRALTY (40 m)", v: "6–7 Shackle", c: "#059669" },
+        { k: "JARAK KAPAL LAIN", v: "4.1–4.6 Cable", c: "#d97706" },
+        { k: "ANCHORAGE PADAT", v: "Min 3.5 Cable", c: "#0284c7" }
+      ];
+      for (var m = 0; m < 4; m++) {
+        var col = m % 2, row = Math.floor(m / 2);
+        var mx = -286 + col * 294, my = 52 + row * 102;
+        rrect(ctx, mx, my, 278, 88, 16);
+        ctx.fillStyle = "#f8fafc"; ctx.fill();
+        ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#64748b"; ctx.font = "800 13px -apple-system, sans-serif";
+        ctx.fillText(metrics[m].k, mx + 16, my + 28);
+        ctx.fillStyle = metrics[m].c; ctx.font = "900 23px -apple-system, sans-serif";
+        ctx.fillText(metrics[m].v, mx + 16, my + 62);
+      }
+
+      // Walk Back Warning Banner
+      rrect(ctx, -286, 268, 572, 118, 18);
+      ctx.fillStyle = "#fffbeb"; ctx.fill();
+      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#b45309"; ctx.font = "900 21px -apple-system, sans-serif";
+      ctx.fillText("⚠️ PERINGATAN OTOMATIS WALK BACK (>25 m)", 0, 308);
+      ctx.fillStyle = "#475569"; ctx.font = "700 17px -apple-system, sans-serif";
+      ctx.fillText("Anti Rem Windlass Blong + Cek Sisa Chain Locker (Bitter End)", 0, 344);
+      ctx.fillStyle = "#0284c7"; ctx.font = "800 16px -apple-system, sans-serif";
+      ctx.fillText("🔄 Memutar ke fitur Slip Kapal (Noon Report)...", 0, 372);
+    } else {
+      // === BACK SIDE: FUTURISTIC PROPELLER SLIP TACHOMETER ===
+      drawGlassCard(-318, -425, 636, 850, 30, "rgba(255,255,255,0.96)", "#10b981", "rgba(5,150,105,0.20)");
+
+      var spP = easeOutCubic(seg(lt, fStart + 0.55, fStart + 1.95));
+      var slipVal = lerp(0, 9.22, spP);
+
+      // Giant Tachometer Arc
+      var gCy = -105, gR = 165;
+      ctx.lineWidth = 26; ctx.lineCap = "round";
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.beginPath(); ctx.arc(0, gCy, gR, PI * 0.82, PI * 2.18); ctx.stroke();
+
+      var arcG = ctx.createLinearGradient(-gR, gCy, gR, gCy);
+      arcG.addColorStop(0, "#0284c7"); arcG.addColorStop(0.5, "#10b981"); arcG.addColorStop(1, "#f59e0b");
+      ctx.strokeStyle = arcG;
+      ctx.beginPath(); ctx.arc(0, gCy, gR, PI * 0.82, PI * 0.82 + spP * PI * 0.78); ctx.stroke();
+
+      // Spinning Metallic 4-Blade Propeller
+      ctx.save();
+      ctx.translate(0, gCy - 72);
+      ctx.rotate(lt * 8.0);
+      ctx.fillStyle = "#0284c7";
+      for (var bl = 0; bl < 4; bl++) {
+        ctx.rotate(PI / 2);
+        ctx.beginPath(); ctx.ellipse(20, 0, 18, 7.5, 0, 0, TWO_PI); ctx.fill();
+      }
+      ctx.fillStyle = "#f59e0b"; ctx.beginPath(); ctx.arc(0, 0, 9, 0, TWO_PI); ctx.fill();
+      ctx.restore();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#64748b"; ctx.font = "900 17px -apple-system, sans-serif";
+      ctx.fillText("PROPELLER SLIP (NOON REPORT)", 0, gCy - 8);
+      ctx.fillStyle = "#0f172a"; ctx.font = "900 72px -apple-system, sans-serif";
+      ctx.fillText("+" + slipVal.toFixed(2) + "%", 0, gCy + 64);
+
+      drawPill(0, gCy + 132, "✅ PERFORMA NORMAL (+5% s/d +15%)", 19, "#ecfdf5", "#10b981", "#065f46", 20, 10);
+
+      // 4 Noon Report Metrics
+      var sm = [
+        { k: "ENGINE DISTANCE", v: "347.0 NM", c: "#0c4a6e" },
+        { k: "OBSERVED DISTANCE", v: "315.0 NM", c: "#0284c7" },
+        { k: "ENGINE SPEED", v: "14.46 Knot", c: "#0f172a" },
+        { k: "OBSERVED SPEED", v: "13.13 Knot", c: "#d97706" }
+      ];
+      for (var s = 0; s < 4; s++) {
+        var scol = s % 2, srow = Math.floor(s / 2);
+        var sx = -286 + scol * 294, sy = 76 + srow * 102;
+        rrect(ctx, sx, sy, 278, 88, 16);
+        ctx.fillStyle = "#f8fafc"; ctx.fill();
+        ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#64748b"; ctx.font = "800 13px -apple-system, sans-serif";
+        ctx.fillText(sm[s].k, sx + 16, sy + 28);
+        ctx.fillStyle = sm[s].c; ctx.font = "900 24px -apple-system, sans-serif";
+        ctx.fillText(sm[s].v, sx + 16, sy + 62);
+      }
+
+      rrect(ctx, -286, 292, 572, 86, 16);
+      ctx.fillStyle = "#ecfdf5"; ctx.fill();
+      ctx.strokeStyle = "#10b981"; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#065f46"; ctx.font = "900 19px -apple-system, sans-serif";
+      ctx.fillText("Bisa Input RPM Rata-Rata atau Rev Counter ECR!", 0, 326);
+      ctx.fillStyle = "#047857"; ctx.font = "800 16px -apple-system, sans-serif";
+      ctx.fillText("📋 Lengkap Analisis Arus Dorong / Hull Fouling + Salin Noon Report", 0, 356);
+    }
+    ctx.restore();
+  }
+
+  // INTERIOR 4: 3D Z-TUNNEL KAMUS 263 ISTILAH + BONUS UKP/PSC (t = 34.0 -> 39.0s)
+  function drawInteriorKamus(lt, t) {
+    var W = 720;
+    drawFuturisticStudioBg(t, "gold");
+
+    // Top Giant Embossed Gold Counter "263"
+    var cnt = Math.round(easeOutCubic(seg(lt, 0.0, 1.0)) * 263);
+    ctx.save();
+    ctx.translate(W / 2, 185);
+    drawPill(0, -104, "📖 KAMUS MARITIM PRO • TERPILIH!", 19, "#0c4a6e", "#fbbf24", "#fef08a", 22, 9);
+    ctx.textAlign = "center";
+    ctx.fillStyle = goldGrad(-150, -35, 150, 55, t);
+    ctx.font = "900 132px -apple-system, sans-serif";
+    ctx.fillText(String(cnt), 0, 26);
+    ctx.fillStyle = "#0f172a"; ctx.font = "900 32px -apple-system, sans-serif";
+    ctx.fillText("ISTILAH & RUMUS PELAYARAN", 0, 88);
+    ctx.fillStyle = "#0369a1"; ctx.font = "800 20px -apple-system, sans-serif";
+    ctx.fillText("Dari Kadet ➔ 3O/2O ➔ Pelajaran Chief Officer", 0, 122);
+    ctx.restore();
+
+    // 3D Depth-Flying Spatial Cards (flying forward from deep Z toward viewer!)
+    var cards = [
+      { term: "GM, FSM & ANGLE OF LOLL", cat: "⚖️ Stabilitas C/O", tip: "FSC = Total FSM ÷ Displacement", c: "#d97706", t0: 0.25 },
+      { term: "TML, FMP & IMSBC CODE", cat: "📦 Muatan Curah", tip: "TML = 90% FMP • Anti Liquefaction!", c: "#0284c7", t0: 0.95 },
+      { term: "CATZOC, SOLAS, ORB & PSC", cat: "📜 Regulasi & PSC", tip: "Panduan Anti Detention Saat Inspeksi PSC", c: "#059669", t0: 1.65 },
+      { term: "WALK BACK & BITTER END", cat: "⚓ Labuh Jangkar", tip: "Wajib Walk Back >25m • Sisa min 1–2 Shk", c: "#7c3aed", t0: 2.35 }
+    ];
+
+    for (var i = 0; i < cards.length; i++) {
+      var cd = cards[i];
+      var k = easeOutBack(seg(lt, cd.t0, cd.t0 + 0.65));
+      if (k <= 0) continue;
+      var targetY = 445 + i * 150;
+      var flyZ = lerp(0.55, 1.0, clamp(k, 0, 1));
+      ctx.save();
+      ctx.globalAlpha = clamp(k, 0, 1);
+      ctx.translate(W / 2, lerp(680, targetY, clamp(k, 0, 1)));
+      ctx.scale(flyZ, flyZ);
+      drawGlassCard(-312, -62, 624, 128, 22, "rgba(255,255,255,0.96)", cd.c, "rgba(15,23,42,0.12)");
+      ctx.textAlign = "left";
+      ctx.fillStyle = cd.c; ctx.font = "900 23px -apple-system, sans-serif";
+      ctx.fillText(cd.term, -284, -18);
+      drawPill(206, -24, cd.cat, 13.5, "#f8fafc", cd.c, cd.c, 12, 6);
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#334155"; ctx.font = "800 18px ui-monospace, monospace";
+      ctx.fillText("💡 " + cd.tip, -284, 28);
+      ctx.restore();
+    }
+
+    // Bottom All-in-One Bonus Bar
+    drawGlassCard(44, 1025, 632, 138, 24, "#0c4a6e", "#fbbf24", "rgba(12,74,110,0.22)");
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a"; ctx.font = "900 22px -apple-system, sans-serif";
+    ctx.fillText("🎁 + MATERI UKP, KUIS, FLASHCARD & CEKLIS PSC", W / 2, 1068);
+    ctx.fillStyle = "#ffffff"; ctx.font = "800 19px -apple-system, sans-serif";
+    ctx.fillText("☀️ Mode Terang • 🌙 Gelap • 🔴 Mode Merah Jaga Malam!", W / 2, 1106);
+    ctx.fillStyle = "#7dd3fc"; ctx.font = "800 16.5px -apple-system, sans-serif";
+    ctx.fillText("🔄 1-Klik Cek Update Langsung dari Aplikasi (Android & iPhone)", W / 2, 1138);
+  }
+
+  // =========================================================================
+  // MAIN SCENE DIRECTOR (45.0 SECONDS — SEAMLESS 3D CAROUSEL <-> ZOOM DIVE!)
+  // =========================================================================
+  function drawHubBackdropAndHeader(t, subtitle, highlightTxt) {
+    drawFuturisticStudioBg(t, "default");
+    var W = 720;
+    ctx.save();
+    ctx.translate(W / 2, 112);
+    drawPill(0, 0, "🚀 BUKU SAKU PELAUT • PRO V9.2", 19, "#0c4a6e", "#fbbf24", "#fef08a", 22, 10);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#0f172a"; ctx.font = "900 46px -apple-system, sans-serif";
+    ctx.fillText("ANJUNGAN MASA DEPAN", 0, 62);
+    ctx.fillStyle = "#0284c7"; ctx.font = "800 22px -apple-system, sans-serif";
+    ctx.fillText(subtitle, 0, 102);
+    ctx.restore();
+
+    if (highlightTxt) {
+      drawPill(W / 2, 1110, highlightTxt, 21, "#ffffff", "#0284c7", "#0c4a6e", 24, 14);
+    }
+  }
+
+  // ACT 6 FINALE (40.8 -> 45.0s)
+  function drawFinaleCTA(lt, t) {
+    var W = 720;
+    drawFuturisticStudioBg(t, "gold");
+
+    // Gleaming 3D Crest Medallion
+    var sIn = easeOutBack(seg(lt, 0.0, 0.65));
+    ctx.save();
+    ctx.translate(W / 2, 265);
+    ctx.scale(sIn, sIn);
+    drawMiniBrassCompass(0, 0, 128, t * 24, 0, t);
+    ctx.beginPath(); ctx.arc(0, 0, 74, 0, TWO_PI);
+    var mG = ctx.createLinearGradient(-70, -70, 70, 70);
+    mG.addColorStop(0, "#0c4a6e"); mG.addColorStop(1, "#0284c7");
+    ctx.fillStyle = mG; ctx.fill();
+    ctx.lineWidth = 5; ctx.strokeStyle = "#fbbf24"; ctx.stroke();
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillStyle = "#ffffff"; ctx.font = "900 24px -apple-system, sans-serif";
+    ctx.fillText("PRO", 0, -16);
+    ctx.fillStyle = "#fef08a"; ctx.font = "900 38px -apple-system, sans-serif";
+    ctx.fillText("V9.2", 0, 18);
+    ctx.restore();
+
+    // Title
+    var tIn = easeOutBack(seg(lt, 0.25, 0.8));
+    ctx.save();
+    ctx.translate(W / 2, 476);
+    ctx.scale(tIn, tIn);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#0f172a"; ctx.font = "900 54px -apple-system, sans-serif";
+    ctx.fillText("BUKU SAKU PELAUT", 0, 0);
+    ctx.fillStyle = goldGrad(-230, 26, 230, 56, t);
+    ctx.font = "900 25px -apple-system, sans-serif";
+    ctx.fillText("SENJATA WAJIB PERWIRA DEK & KADET", 0, 44);
+    ctx.restore();
+
+    // Value Stack Luxury Card
+    var vIn = easeOutBack(seg(lt, 0.55, 1.1));
+    if (vIn > 0) {
+      ctx.save();
+      ctx.globalAlpha = clamp(vIn, 0, 1);
+      ctx.translate(W / 2, 702 + (1 - vIn) * 35);
+      drawGlassCard(-316, -138, 632, 276, 26, "#ffffff", "#f59e0b", "rgba(12,74,110,0.14)");
+      var perks = [
+        "✅  8 Alat Anjungan (Compass, Sunrise, Swing, Slip, UKC)",
+        "✅  Kamus 263 Istilah + Materi UKP, PSC & Flashcard",
+        "✅  Sekali Akses • Update Fitur Baru GRATIS Selamanya!",
+        "✅  100% Offline • Android & iPhone + Mode Merah Malam"
+      ];
+      ctx.textAlign = "left";
+      for (var pk = 0; pk < perks.length; pk++) {
+        ctx.fillStyle = pk === 2 ? "#b45309" : "#0f172a";
+        ctx.font = (pk === 2 ? "900 " : "800 ") + "20px -apple-system, sans-serif";
+        ctx.fillText(perks[pk], -286, -84 + pk * 56);
+      }
+      ctx.restore();
+    }
+
+    // Admin Online Live Notification Bubble
+    var chIn = easeOutBack(seg(lt, 1.35, 1.9));
+    if (chIn > 0) {
+      ctx.save();
+      ctx.translate(W / 2, 932 + (1 - chIn) * 28);
+      ctx.scale(chIn, chIn);
+      drawGlassCard(-286, -42, 572, 84, 42, "#ecfdf5", "#10b981", "rgba(16,185,129,0.24)");
+      ctx.fillStyle = "#10b981"; ctx.beginPath(); ctx.arc(-242, 0, 11, 0, TWO_PI); ctx.fill();
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#065f46"; ctx.font = "900 20px -apple-system, sans-serif";
+      ctx.fillText("Admin Online • Aktivasi VIP Cepat 1 Menit!", -216, -8);
+      ctx.fillStyle = "#047857"; ctx.font = "700 16px -apple-system, sans-serif";
+      ctx.fillText("Tanya-tanya dulu boleh, langsung dibantu sampai terpasang ⚓", -216, 18);
+      ctx.restore();
+    }
+
+    // Pulsing Shimmer CTA Button
+    var ctaIn = easeOutBack(seg(lt, 1.65, 2.2));
+    if (ctaIn > 0) {
+      var pulse = 1 + Math.sin(lt * 7.5) * 0.03;
+      var ctaTxt = (ctaInput.value || "").trim() || "💬 CHAT ADMIN SEKARANG — AKSES VIP ⚓";
+      ctx.save();
+      ctx.translate(W / 2, 1085);
+      ctx.scale(ctaIn * pulse, ctaIn * pulse);
+      ctx.shadowColor = "rgba(5,150,105,0.42)"; ctx.shadowBlur = 28; ctx.shadowOffsetY = 10;
+      rrect(ctx, -312, -46, 624, 92, 46);
+      var btnG = ctx.createLinearGradient(-312, 0, 312, 0);
+      btnG.addColorStop(0, "#059669"); btnG.addColorStop(0.55, "#10b981"); btnG.addColorStop(1, "#0284c7");
+      ctx.fillStyle = btnG; ctx.fill();
+      ctx.lineWidth = 3; ctx.strokeStyle = "#fef08a"; ctx.stroke();
+      ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+
+      // Sweeping sheen across CTA
+      ctx.save();
+      rrect(ctx, -312, -46, 624, 92, 46); ctx.clip();
+      var shX = ((lt * 460) % 900) - 450;
+      var shG = ctx.createLinearGradient(shX - 70, -46, shX + 70, 46);
+      shG.addColorStop(0, "rgba(255,255,255,0)");
+      shG.addColorStop(0.5, "rgba(255,255,255,0.40)");
+      shG.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = shG; ctx.fillRect(-312, -46, 624, 92);
+      ctx.restore();
+
+      ctx.fillStyle = "#ffffff"; ctx.font = "900 25px -apple-system, sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(ctaTxt, 0, 2);
+      ctx.restore();
+
+      ctx.save();
+      ctx.globalAlpha = ctaIn;
+      ctx.fillStyle = "#475569"; ctx.font = "800 19px -apple-system, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Safe Navigation Always • Pelaut Indonesia Makin Profesional 🚢", W / 2, 1185);
+      ctx.restore();
+    }
+  }
+
+
+
+  function renderDiveSequenceApp(t, sArr, targetIdx, subtitleSpin, drawInteriorFn) {
+    var tSpinStart = sArr[0], tLock = sArr[1], tDiveStart = sArr[2], tDiveEnd = sArr[3], tOutStart = sArr[4], tOutEnd = sArr[5];
+    var rot = getWheelRotation(t);
+    if (t < tDiveStart) {
+      var lockP = t >= tLock ? easeOutBack(seg(t, tLock, tDiveStart)) : 0;
+      var cap = t >= tLock ? ("🎯 TERPILIH: " + WHEEL_ITEMS[targetIdx].ico + " " + WHEEL_ITEMS[targetIdx].title + "!") : "🎡 Memilih Fitur Unggulan...";
+      drawHubBackdropAndHeader(t, subtitleSpin, cap);
+      draw3DOrbitalCarousel(t, rot, 1.0, 625, t >= tLock ? targetIdx : -1, lockP, -1, 0);
+    } else if (t < tDiveEnd) {
+      var zp = easeInOutCubic(seg(t, tDiveStart, tDiveEnd));
+      if (zp > 0.35) {
+        var iAlpha = clamp((zp - 0.35) / 0.65, 0, 1);
+        ctx.save(); ctx.translate(360, 640);
+        ctx.scale(lerp(0.75, 1.0, iAlpha), lerp(0.75, 1.0, iAlpha));
+        ctx.translate(-360, -640);
+        drawInteriorFn(t - tDiveStart, t);
+        ctx.restore();
+      } else {
+        drawHubBackdropAndHeader(t, subtitleSpin, "");
+      }
+      draw3DOrbitalCarousel(t, rot, 1.0, 625, targetIdx, 1.0, targetIdx, zp);
+    } else if (t < tOutStart) {
+      drawInteriorFn(t - tDiveStart, t);
+    } else {
+      var op = easeInOutCubic(seg(t, tOutStart, tOutEnd));
+      drawHubBackdropAndHeader(t, "Putar ke Fitur Berikutnya ➔", "✨ Kembali ke 3D Orbital Menu...");
+      if (op < 0.65) {
+        var fA = 1 - clamp(op / 0.65, 0, 1);
+        ctx.save(); ctx.globalAlpha = fA; ctx.translate(360, 640);
+        ctx.scale(lerp(1.0, 0.42, op), lerp(1.0, 0.42, op));
+        ctx.translate(-360, -640);
+        drawInteriorFn(t - tDiveStart, t);
+        ctx.restore();
+      }
+      draw3DOrbitalCarousel(t, rot, 1.0, 625, targetIdx, 1 - op, targetIdx, 1 - op);
+    }
+  }
+
+  function renderFrameApp(t) {
+    var scale = canvas.width / 720;
+    ctx.save(); ctx.scale(scale, scale);
+
+    if (t < TL.act1End) {
+      var radIn = easeOutBack(seg(t, 1.15, 2.4));
+      drawHubBackdropAndHeader(t, "8 Alat Anjungan + 263 Kamus • 100% Offline", "✨ Semua Fitur Dalam 1 Sentuhan 3D!");
+      if (radIn > 0) draw3DOrbitalCarousel(t, getWheelRotation(t), clamp(radIn, 0.05, 1.0), 625, -1, 0, -1, 0);
+      var introFade = 1 - easeOutCubic(seg(t, 0.95, 1.45));
+      if (introFade > 0.02) {
+        ctx.save(); ctx.globalAlpha = introFade;
+        drawGlassCard(44, 490, 632, 260, 30, "rgba(255,255,255,0.96)", "#f59e0b", "rgba(12,74,110,0.22)");
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#0284c7"; ctx.font = "900 22px -apple-system, sans-serif";
+        ctx.fillText("JAGA ANJUNGAN MAKIN CEPAT & PRESISI", 360, 560);
+        ctx.fillStyle = "#0f172a"; ctx.font = "900 50px -apple-system, sans-serif";
+        ctx.fillText("BUKU SAKU PELAUT", 360, 626);
+        ctx.fillStyle = goldGrad(140, 660, 580, 710, t); ctx.font = "900 44px -apple-system, sans-serif";
+        ctx.fillText("PRO V9.2 • OFFLINE", 360, 690);
+        ctx.restore();
+      }
+      sceneLblApp.textContent = "Act 1/6: 🚀 3D Orbital Launch";
+    } else if (t < TL.s1[5]) {
+      renderDiveSequenceApp(t, TL.s1, 0, "Memutar 3D Wheel ke Fitur #1...", drawInteriorCompass);
+      sceneLblApp.textContent = t < TL.s1[2] ? "Act 2/6: 🎡 Spin ➔ Compass Error!" : "Act 2/6: 🧭 Compass Error Pro";
+    } else if (t < TL.s2[5]) {
+      renderDiveSequenceApp(t, TL.s2, 2, "Memutar 3D Wheel ke Fitur #2...", drawInteriorSunrise);
+      sceneLblApp.textContent = t < TL.s2[2] ? "Act 3/6: 🎡 Spin ➔ Sunrise & Salat!" : "Act 3/6: 🌅 Sunrise, Kiblat & Salat";
+    } else if (t < TL.s3[5]) {
+      renderDiveSequenceApp(t, TL.s3, 4, "Memutar 3D Wheel ke Fitur #3...", drawInteriorAnchorSlip);
+      sceneLblApp.textContent = t < TL.s3[2] ? "Act 4/6: 🎡 Spin ➔ Anchor & Slip!" : (t < TL.flipAbs ? "Act 4/6: ⛓️ 3D Anchor Swing" : "Act 4/6: ⚙️ Slip Kapal");
+    } else if (t < TL.s4[5]) {
+      renderDiveSequenceApp(t, TL.s4, 6, "Memutar 3D Wheel ke Fitur #4...", drawInteriorKamus);
+      sceneLblApp.textContent = t < TL.s4[2] ? "Act 5/6: 🎡 Spin ➔ Kamus 263!" : "Act 5/6: 📖 Kamus 263 + Bonus UKP";
+    } else if (t < TL.vtx[1]) {
+      var vp = easeInCubic(seg(t, TL.vtx[0], TL.vtx[1]));
+      drawHubBackdropAndHeader(t, "Semua Fitur Menyatu Dalam 1 Aplikasi!", "⚡ Siap Dimiliki Sekarang...");
+      draw3DOrbitalCarousel(t, getWheelRotation(t), Math.max(0.02, 1 - vp * 0.96), lerp(625, 340, vp), -1, 0, -1, 0);
+      if (vp > 0.55) {
+        var ba = (vp - 0.55) / 0.45;
+        var bg = ctx.createRadialGradient(360, 400, 10, 360, 640, 760);
+        bg.addColorStop(0, "rgba(255,255,255," + (ba * 0.96).toFixed(2) + ")");
+        bg.addColorStop(0.5, "rgba(254,240,138," + (ba * 0.78).toFixed(2) + ")");
+        bg.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, 720, 1280);
+      }
+      sceneLblApp.textContent = "Act 6/6: ⚡ 3D Vortex Convergence!";
+    } else {
+      drawFinaleCTA(t - TL.vtx[1], t);
+      var fd = 1 - seg(t, TL.vtx[1], TL.vtx[1] + 0.45);
+      if (fd > 0) { ctx.fillStyle = "rgba(255,255,255," + (fd * 0.88).toFixed(2) + ")"; ctx.fillRect(0, 0, 720, 1280); }
+      sceneLblApp.textContent = "Act 6/6: 👑 Prestige Finale & Chat Admin!";
+    }
+    ctx.restore();
+  }
+
+  // App VO UI & Scripts
+  function renderClipPillsApp() {
+    var html = "";
+    for (var i = 0; i < APP_SEGMENTS.length; i++) {
+      var d = appVoDurs[i];
+      html += '<button type="button" class="' + (d ? "clip-pill ok" : "clip-pill") + '" data-play-app="' + i + '">' + (d ? ("🔊 #" + (i + 1) + " (" + d.toFixed(1) + "s)") : ("⏳ #" + (i + 1))) + '</button>';
+    }
+    clipPillsApp.innerHTML = html;
+  }
+  renderClipPillsApp();
+
+  clipPillsApp.addEventListener("click", async function (e) {
+    var b = e.target.closest("button[data-play-app]");
+    if (!b) return;
+    var idx = parseInt(b.getAttribute("data-play-app"), 10);
+    if (!appVoBytes[idx]) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      var ac = new AC(); if (ac.state === "suspended") await ac.resume();
+      var buf = await ac.decodeAudioData(appVoBytes[idx].slice(0));
+      var src = ac.createBufferSource(); src.buffer = buf; src.connect(ac.destination); src.start();
+      src.onended = function () { try { ac.close(); } catch (err) {} };
+    } catch (err) {}
+  });
+
+  (function buildAppScriptUI() {
+    var html = "";
+    for (var i = 0; i < APP_SEGMENTS.length; i++) {
+      html += '<label class="lbl" style="font-size:0.71rem;margin-bottom:2px;">' + APP_SEGMENTS[i].label + '</label>' +
+              '<textarea class="vo-seg-inp" data-app-seg="' + i + '">' + APP_SEGMENTS[i].text + '</textarea>';
+    }
+    voScriptWrapApp.innerHTML = html;
+    voScriptWrapApp.addEventListener("input", function (e) {
+      var ta = e.target.closest("textarea[data-app-seg]");
+      if (ta) APP_SEGMENTS[parseInt(ta.getAttribute("data-app-seg"), 10)].text = ta.value;
+    });
+  })();
+
+  async function generateAppVO() {
+    await ensureApiKeySavedIfTyped();
+    if (!hasServerApiKey) {
+      setVoStApp("⚠️ Tempel <b>Gemini API Key</b> gratis dari aistudio.google.com di kotak paling atas dulu ya Bro!", "err");
+      apiKeyInp.focus();
+      return false;
+    }
+    var pr = APP_PRESETS[voPresetApp.value] || APP_PRESETS.kore_muda;
+    btnGenVoApp.disabled = true;
+    voBadgeApp.textContent = "Generating..."; voBadgeApp.style.background = "#d97706";
+    appVoBytes = new Array(APP_SEGMENTS.length); appVoDurs = new Array(APP_SEGMENTS.length);
+    renderClipPillsApp();
+    try {
+      for (var i = 0; i < APP_SEGMENTS.length; i++) {
+        setVoStApp("⏳ Membuat suara <b>" + pr.label + "</b> — Adegan " + (i + 1) + "/6 (langsung dari Gemini AI)...", "warn");
+        var ab = await synthGeminiDirect(APP_SEGMENTS[i].text.trim(), pr.voice, pr.style);
+        appVoBytes[i] = ab;
+        appVoDurs[i] = await measureAudioDur(ab);
+        renderClipPillsApp();
+      }
+      rebuildAppTimeline();
+      voBadgeApp.textContent = "✅ VO Utuh (" + TL.total.toFixed(0) + " dtk)";
+      voBadgeApp.style.background = "#059669";
+      setVoStApp("✅ BERES BRO! 6 suara <b>" + pr.label + "</b> siap &amp; timeline otomatis disinkronkan ke <b>" + TL.total.toFixed(1) + " detik</b> (0% kepotong!).", "ok");
+      btnGenVoApp.disabled = false;
+      return true;
+    } catch (e) {
+      voBadgeApp.textContent = "Gagal"; voBadgeApp.style.background = "#dc2626";
+      setVoStApp("❌ " + (e && e.message ? e.message : e), "err");
+      btnGenVoApp.disabled = false;
+      return false;
+    }
+  }
+  btnGenVoApp.addEventListener("click", function () { generateAppVO(); });
+
+  // App Audio Graph (Dynamic timeline-synced! VO plays 100% UNTOUCHED at 1.0x speed!)
+  async function scheduleAudioApp(ctxA, mode, isOffline) {
+    rebuildAppTimeline();
+    var dur = TL.total;
+    var master = ctxA.createGain(); master.gain.value = 0.92; master.connect(ctxA.destination);
+    var bgmBus = ctxA.createGain(); bgmBus.gain.value = 1.0; bgmBus.connect(master);
+    var sfxBus = ctxA.createGain(); sfxBus.gain.value = 0.72; sfxBus.connect(master);
+    var voBus = ctxA.createGain(); voBus.gain.value = 1.32;
+    var voEq = ctxA.createBiquadFilter(); voEq.type = "highshelf"; voEq.frequency.value = 3200; voEq.gain.value = 2.8;
+    voBus.connect(voEq); voEq.connect(master);
+
+    var nbLen = ctxA.sampleRate * 2;
+    var noiseBuf = ctxA.createBuffer(1, nbLen, ctxA.sampleRate);
+    var nd = noiseBuf.getChannelData(0);
+    var rng = 7771234;
+    for (var i = 0; i < nbLen; i++) { rng = (rng * 16807) % 2147483647; nd[i] = (rng / 1073741823.5) - 1; }
+    var t0 = isOffline ? 0 : (ctxA.currentTime + 0.08);
+
+    if (mode === "custom" && appCustomBgm) {
+      try {
+        var dec = await ctxA.decodeAudioData(appCustomBgm.slice(0));
+        var bs = ctxA.createBufferSource(); bs.buffer = dec; bs.loop = true;
+        var bg = ctxA.createGain();
+        bg.gain.setValueAtTime(0.001, t0); bg.gain.linearRampToValueAtTime(0.45, t0 + 0.4);
+        bg.gain.setValueAtTime(0.45, t0 + dur - 1.8); bg.gain.linearRampToValueAtTime(0.001, t0 + dur);
+        bs.connect(bg); bg.connect(bgmBus); bs.start(t0, 0, dur);
+      } catch (e) {}
+    }
+
+    function toneBus(bus, start, d, f0, f1, type, vol, lpFreq, atk) {
+      var o = ctxA.createOscillator(), g = ctxA.createGain();
+      o.type = type || "sine"; o.frequency.setValueAtTime(f0, start);
+      if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), start + d);
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.linearRampToValueAtTime(vol, start + (atk || Math.min(0.012, d * 0.2)));
+      g.gain.exponentialRampToValueAtTime(0.0001, start + d);
+      if (lpFreq) { var fl = ctxA.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.setValueAtTime(lpFreq, start); o.connect(fl); fl.connect(g); }
+      else o.connect(g);
+      g.connect(bus); o.start(start); o.stop(start + d + 0.04);
+    }
+
+    function playWheelTick(at, boost) {
+      var f = 1480 + (boost || 0);
+      toneBus(sfxBus, t0 + at, 0.03, f, f * 0.65, "triangle", 0.22);
+      var src = ctxA.createBufferSource(); src.buffer = noiseBuf;
+      var fl = ctxA.createBiquadFilter(); fl.type = "highpass"; fl.frequency.value = 3400;
+      var g = ctxA.createGain(); g.gain.setValueAtTime(0.14, t0 + at); g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + 0.022);
+      src.connect(fl); fl.connect(g); g.connect(sfxBus); src.start(t0 + at); src.stop(t0 + at + 0.03);
+    }
+    function playLockTung(at) {
+      toneBus(sfxBus, t0 + at, 0.50, 130, 42, "sine", 0.45);
+      toneBus(sfxBus, t0 + at, 0.50, 1046.5, 1046.5, "sine", 0.24);
+      toneBus(sfxBus, t0 + at + 0.03, 0.60, 1567.98, 1567.98, "sine", 0.15);
+    }
+    function playZoomWhoosh(at, isIn) {
+      var d = 0.48, src = ctxA.createBufferSource(); src.buffer = noiseBuf;
+      var fl = ctxA.createBiquadFilter(); fl.type = "bandpass"; fl.Q.value = 2.4;
+      fl.frequency.setValueAtTime(isIn ? 320 : 2800, t0 + at);
+      fl.frequency.exponentialRampToValueAtTime(isIn ? 3200 : 340, t0 + at + d);
+      var g = ctxA.createGain(); g.gain.setValueAtTime(0.001, t0 + at);
+      g.gain.linearRampToValueAtTime(0.30, t0 + at + d * 0.48); g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + d);
+      src.connect(fl); fl.connect(g); g.connect(sfxBus); src.start(t0 + at); src.stop(t0 + at + d + 0.05);
+      toneBus(sfxBus, t0 + at, d, isIn ? 240 : 680, isIn ? 780 : 210, "sine", 0.13);
+    }
+
+    // Schedule 3D Wheel Ticks STRICTLY during spin gaps (NEVER colliding with VO!)
+    var spins = [[TL.s1[0], TL.s1[1]], [TL.s2[0], TL.s2[1]], [TL.s3[0], TL.s3[1]], [TL.s4[0], TL.s4[1]], [TL.vtx[0], TL.vtx[1]]];
+    for (var sw = 0; sw < spins.length; sw++) {
+      var s0 = spins[sw][0], s1 = spins[sw][1];
+      playZoomWhoosh(s0, false);
+      var prevI = Math.floor(getWheelRotation(s0) / STEP);
+      for (var ts = s0 + 0.01; ts <= s1; ts += 0.01) {
+        var curI = Math.floor(getWheelRotation(ts) / STEP);
+        if (curI > prevI) { playWheelTick(ts, (1 - (ts - s0) / (s1 - s0)) * 300); prevI = curI; }
+      }
+    }
+    [TL.s1, TL.s2, TL.s3, TL.s4].forEach(function (sA) {
+      playLockTung(sA[1]);
+      playZoomWhoosh(sA[2], true);
+      playZoomWhoosh(sA[4], false);
+    });
+    playLockTung(TL.vtx[1]);
+    // Soft Chat Ding right near finale CTA
+    toneBus(sfxBus, t0 + TL.vtx[1] + 1.4, 0.25, 880, 880, "sine", 0.22);
+    toneBus(sfxBus, t0 + TL.vtx[1] + 1.51, 0.45, 1318.5, 1318.5, "sine", 0.24);
+
+    // Schedule ALL 6 VO clips 100% UNCUT at PURE 1.0x SPEED + silky BGM Auto-Ducking!
+    var duckOn = (voDuckApp.value === "on");
+    for (var vi = 0; vi < APP_SEGMENTS.length; vi++) {
+      if (!appVoBytes[vi]) continue;
+      try {
+        var voBuf = await ctxA.decodeAudioData(appVoBytes[vi].slice(0));
+        var vSrc = ctxA.createBufferSource();
+        vSrc.buffer = voBuf;
+        vSrc.playbackRate.value = 1.0; // NEVER speed up or chop!
+        var vStart = t0 + TL.voStarts[vi];
+        var vEnd = vStart + voBuf.duration;
+        vSrc.connect(voBus);
+        vSrc.start(vStart);
+
+        if (duckOn) {
+          var dIn = Math.max(t0, vStart - 0.14);
+          var dOut = Math.min(t0 + dur - 0.1, vEnd + 0.06);
+          bgmBus.gain.setValueAtTime(1.0, dIn);
+          bgmBus.gain.linearRampToValueAtTime(0.20, dIn + 0.14);
+          bgmBus.gain.setValueAtTime(0.20, dOut);
+          bgmBus.gain.linearRampToValueAtTime(1.0, Math.min(t0 + dur, dOut + 0.28));
+        }
+      } catch (e) {}
+    }
+
+    // Dynamic-length Futuristic Uplifting Soundtrack
+    if (mode === "epic") {
+      var prog = [
+        { bass: 130.81, chord: [261.63, 329.63, 392.00, 523.25] },
+        { bass: 98.00,  chord: [246.94, 293.66, 392.00, 493.88] },
+        { bass: 110.00, chord: [220.00, 261.63, 329.63, 440.00] },
+        { bass: 87.31,  chord: [261.63, 349.23, 440.00, 523.25] }
+      ];
+      var numBars = Math.ceil(dur / 2.0);
+      for (var bar = 0; bar < numBars; bar++) {
+        var bt = bar * 2.0;
+        if (bt >= dur - 0.4) break;
+        var fade = bt > dur - 3.2 ? clamp((dur - bt) / 3.2, 0.06, 1) : 1;
+        var p = prog[bar % 4];
+        for (var ci = 0; ci < p.chord.length; ci++) toneBus(bgmBus, t0 + bt, 2.3, p.chord[ci], p.chord[ci], "triangle", 0.032 * fade, 1350, 0.30);
+        toneBus(bgmBus, t0 + bt, 2.1, p.bass, p.bass, "sine", 0.12 * fade, null, 0.06);
+        for (var st = 0; st < 8; st++) {
+          var stT = bt + st * 0.25;
+          if (stT > dur - 0.5) break;
+          var nf = p.chord[st % p.chord.length] * (st >= 4 ? 2 : 1);
+          toneBus(bgmBus, t0 + stT, 0.32, nf, nf, "sine", 0.035 * fade, null, 0.01);
+        }
+        if (bar >= 1 && bt < dur - 1.0) {
+          for (var k = 0; k < 4; k++) {
+            var kt = bt + k * 0.5;
+            if (kt > dur - 0.8) break;
+            toneBus(bgmBus, t0 + kt, 0.15, 120, 42, "sine", (k === 0 ? 0.22 : 0.15) * fade);
+          }
+        }
+      }
+    }
+    return t0;
+  }
+
+  function applyResApp() {
+    var w = parseInt(resApp.value, 10) === 1080 ? 1080 : 720;
+    var h = w === 1080 ? 1920 : 1280;
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  }
+  function stopApp(keepMsg) {
+    appCancel = true; appRunning = false;
+    if (appRaf) { cancelAnimationFrame(appRaf); appRaf = null; }
+    if (appLiveAc) { try { appLiveAc.close(); } catch (e) {} appLiveAc = null; }
+    btnPrevApp.disabled = false; btnRendApp.disabled = false; btnStopApp.style.display = "none";
+    if (!keepMsg) setStApp("Dihentikan.", "");
+  }
+
+  btnPrevApp.addEventListener("click", async function () {
+    stopApp(true);
+    if (audioApp.value === "custom" && !appCustomBgm) return setStApp("⚠️ Pilih file lagu MP3 dulu.", "warn");
+    if (hasServerApiKey && !appVoBytes[0]) { setStApp("🎙️ Auto-generating VO Cewek Muda dulu...", "warn"); await generateAppVO(); }
+    applyResApp();
+    var AC = window.AudioContext || window.webkitAudioContext;
+    appLiveAc = new AC(); if (appLiveAc.state === "suspended") await appLiveAc.resume();
+    appCancel = false; appRunning = true;
+    btnPrevApp.disabled = true; btnRendApp.disabled = true; btnStopApp.style.display = "block";
+    setStApp("▶️ Preview berjalan (" + TL.total.toFixed(1) + " dtk • VO Utuh Anti Kepotong)...", "ok");
+    var aStart = await scheduleAudioApp(appLiveAc, audioApp.value, false);
+    function tick() {
+      if (!appRunning || appCancel) return;
+      var el = Math.max(0, appLiveAc.currentTime - aStart);
+      if (el >= TL.total) {
+        renderFrameApp(TL.total); progApp.style.width = "100%";
+        timeLblApp.textContent = TL.total.toFixed(1) + "s / " + TL.total.toFixed(1) + "s";
+        stopApp(true); setStApp("✅ Preview selesai! Semua VO tuntas utuh — siap klik <b>🚀 Render MP4</b>.", "ok"); return;
+      }
+      renderFrameApp(el); progApp.style.width = ((el / TL.total) * 100).toFixed(1) + "%";
+      timeLblApp.textContent = el.toFixed(1) + "s / " + TL.total.toFixed(1) + "s";
+      appRaf = requestAnimationFrame(tick);
+    }
+    appRaf = requestAnimationFrame(tick);
+  });
+
+  btnRendApp.addEventListener("click", async function () {
+    stopApp(true);
+    if (audioApp.value === "custom" && !appCustomBgm) return setStApp("⚠️ Pilih file lagu MP3 dulu.", "warn");
+    if (hasServerApiKey && !appVoBytes[0]) { setStApp("🎙️ Auto-generating VO dulu...", "warn"); await generateAppVO(); }
+    if (typeof Mp4Muxer === "undefined" || typeof VideoEncoder === "undefined") return setStApp("❌ Buka lewat Google Chrome terbaru dengan internet aktif saat memuat halaman.", "err");
+
+    rebuildAppTimeline();
+    applyResApp();
+    var W = canvas.width, H = canvas.height, dur = TL.total, totalF = Math.round(dur * FPS);
+    appCancel = false; appRunning = true;
+    btnPrevApp.disabled = true; btnRendApp.disabled = true; btnStopApp.style.display = "block";
+    progApp.style.width = "0%";
+    try {
+      var vCfg = await pickVideoCodecConfig(W, H, dur);
+      if (!vCfg) throw new Error("Codec H.264 tidak didukung.");
+      var aCfg = await pickAudioCodecConfig();
+      var muxOpts = { target: new Mp4Muxer.ArrayBufferTarget(), video: { codec: "avc", width: W, height: H }, fastStart: "in-memory" };
+      if (aCfg) muxOpts.audio = { codec: "aac", numberOfChannels: 2, sampleRate: aCfg.sampleRate };
+      var muxer = new Mp4Muxer.Muxer(muxOpts);
+
+      if (aCfg) {
+        setStApp("⏳ 1/2 Merender audio " + dur.toFixed(1) + " dtk (VO Utuh + SFX 3D Wheel)...", "warn");
+        var OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+        var sr = aCfg.sampleRate, offCtx = new OC(2, Math.ceil(dur * sr), sr);
+        await scheduleAudioApp(offCtx, audioApp.value, true);
+        var rBuf = await offCtx.startRendering();
+        if (appCancel) return;
+        var aErr = null, aEnc = new AudioEncoder({ output: function (c, m) { muxer.addAudioChunk(c, m); }, error: function (e) { aErr = e; } });
+        aEnc.configure(aCfg);
+        var c0 = rBuf.getChannelData(0), c1 = rBuf.numberOfChannels > 1 ? rBuf.getChannelData(1) : c0;
+        for (var off = 0; off < rBuf.length; off += 16384) {
+          if (appCancel) { aEnc.close(); return; }
+          if (aErr) throw aErr;
+          var ln = Math.min(16384, rBuf.length - off), pl = new Float32Array(ln * 2);
+          pl.set(c0.subarray(off, off + ln), 0); pl.set(c1.subarray(off, off + ln), ln);
+          var ad = new AudioData({ format: "f32-planar", sampleRate: sr, numberOfFrames: ln, numberOfChannels: 2, timestamp: Math.round((off / sr) * 1000000), data: pl });
+          aEnc.encode(ad); ad.close();
+          while (aEnc.encodeQueueSize > 8) await new Promise(function (r) { setTimeout(r, 4); });
+        }
+        await aEnc.flush(); aEnc.close(); if (aErr) throw aErr;
+      }
+
+      setStApp("🚀 2/2 Merender " + totalF + " frame H.264 (" + dur.toFixed(1) + " dtk @ 30 FPS)...", "warn");
+      var vErr = null, vEnc = new VideoEncoder({ output: function (c, m) { muxer.addVideoChunk(c, m); }, error: function (e) { vErr = e; } });
+      vEnc.configure(vCfg);
+      var fDurUs = Math.round(1000000 / FPS);
+      for (var f = 0; f < totalF; f++) {
+        if (appCancel) { vEnc.close(); return; }
+        if (vErr) throw vErr;
+        renderFrameApp(f / FPS);
+        var vf = new VideoFrame(canvas, { timestamp: Math.round((f * 1000000) / FPS), duration: fDurUs });
+        vEnc.encode(vf, { keyFrame: (f % (FPS * 2) === 0) }); vf.close();
+        if (f % 3 === 0 || f === totalF - 1) {
+          var pc = ((f + 1) / totalF) * 100;
+          progApp.style.width = pc.toFixed(1) + "%";
+          timeLblApp.textContent = (f + 1) + " / " + totalF + " (" + pc.toFixed(0) + "%)";
+          await new Promise(function (r) { setTimeout(r, 0); });
+        }
+        while (vEnc.encodeQueueSize > 5) await new Promise(function (r) { setTimeout(r, 8); });
+      }
+      await vEnc.flush(); vEnc.close(); if (vErr) throw vErr;
+      muxer.finalize();
+      var blob = new Blob([muxer.target.buffer], { type: "video/mp4" });
+      var url = URL.createObjectURL(blob), fn = "PROMO-BUKUSAKU-V92-UTUH-" + dur.toFixed(0) + "S.mp4";
+      var a = document.createElement("a"); a.href = url; a.download = fn; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 25000);
+      stopApp(true);
+      setStApp("✅ BERES BRO! <b>" + fn + "</b> (" + (blob.size / 1048576).toFixed(2) + " MB • VO 100% Utuh) masuk Download! Siap kirim WA &amp; TikTok.", "ok");
+    } catch (err) { stopApp(true); setStApp("❌ Gagal render: " + (err.message || err), "err"); }
+  });
+
+  btnStopApp.addEventListener("click", function () { stopApp(false); });
+  document.getElementById("jumpRowApp").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-act]"); if (!b || appRunning) return;
+    var act = b.getAttribute("data-act");
+    var tMap = { wheel: TL.s1[0] + 0.5, ce: TL.s1[3] + 2.0, sun: TL.s2[3] + 2.0, anc: TL.s3[3] + 1.5, slp: TL.flipAbs + 1.2, kam: TL.s4[3] + 2.0, cta: TL.vtx[1] + 2.0 };
+    var jt = tMap[act] || 2.0;
+    applyResApp(); renderFrameApp(jt);
+    progApp.style.width = ((jt / TL.total) * 100).toFixed(1) + "%";
+    timeLblApp.textContent = jt.toFixed(1) + "s / " + TL.total.toFixed(1) + "s";
+  });
+
+  // App Captions
+  var APP_CAPS = {
+    tiktok: "Jaga anjungan masih ribet buka Almanak tebal pas lagi rolling? 🤯⚓\n\nKenalin *Buku Saku Pelaut PRO V9.2* — 100% OFFLINE di tengah laut tanpa sinyal & GPS!\n\n✅ Compass Error Pro (Matahari s/d 2100 + Auto Variasi WMM2025 + Tabel ABC)\n✅ Sunrise, Sunset, Kiblat & Jadwal Salat 5 Waktu (Almanak Nautika)\n✅ Anchor Swing Circle (Rekomendasi Shackle + Walk Back + Jarak Kapal Lain)\n✅ Slip Kapal buat Noon Report 5 detik beres\n✅ Kamus 263 Istilah (Kadet ➔ Chief Officer) + Materi UKP, PSC & Mode Merah!\n\nSekali akses, update gratis selamanya! Aktivasi VIP 1 menit lewat link di bio ya! 🚢\n\n#pelautindonesia #perwiradek #mualim #tarunapelayaran #bukusakupelaut #compasserror #pelaut #seafarer #maritimindonesia #fyp",
+    wa: "⚓ *BUKU SAKU PELAUT PRO V9.2 — 100% OFFLINE!*\n\n• 🧭 *Compass Error Pro* — Matahari Live, Auto Variasi WMM2025 & coret-coretan Tabel ABC.\n• 🌅 *Sunrise, Kiblat & Jadwal Salat* — tanpa GPS, murni Almanak Nautika.\n• ⛓️ *Anchor Swing Circle & ⚙️ Slip Kapal* — radius labuh, jarak kapal lain, info Walk Back & Noon Report.\n• 📖 *Kamus 263 Istilah* + Materi UKP, Ceklis PSC, Kuis, Flashcard & Mode Merah.\n\nSekali akses, update fitur baru *GRATIS selamanya* (Android & iPhone). Minat? Langsung balas chat ini ya! 🚢",
+    hardsell: "Masih butuh 15 menit buat hitung Compass Error pakai Tabel ABC? 🧭⏱️\n\nPakai *Buku Saku Pelaut PRO V9.2*, 10 detik keluar True Bearing (Zn), Auto Variasi WMM2025, Compare Heading, Deviasi + coret-coretan manual — 100% OFFLINE!\n\nBonus di 1 aplikasi:\n🌅 Sunrise, Kiblat & Jadwal Salat Tanpa GPS\n⛓️ Anchor Swing Circle + ⚙️ Slip Kapal\n📖 Kamus 263 Istilah + Kuis UKP & Ceklis PSC\n\nAktif 1 menit, update gratis selamanya! Chat admin via link di bio ya! ⚓🔥\n\n#compasserror #pelautindonesia #mualimjaga #perwiradek #bukusakupelaut #seafarer #fyp"
+  };
+  var capBoxApp = document.getElementById("capBoxApp");
+  capBoxApp.value = APP_CAPS.tiktok;
+  document.getElementById("capTabsApp").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-cap]"); if (!b) return;
+    var all = this.querySelectorAll("button[data-cap]");
+    for (var i = 0; i < all.length; i++) all[i].classList.toggle("active", all[i] === b);
+    capBoxApp.value = APP_CAPS[b.getAttribute("data-cap")] || APP_CAPS.tiktok;
+  });
+  document.getElementById("btnCopyCapApp").addEventListener("click", function () { copyStr(capBoxApp.value, this, "✅ Caption Disalin!"); });
+
+  applyResApp();
+  renderFrameApp(TL.s1[0] + 0.5);
+
+  // =========================================================================
+  // =========================================================================
+  // STUDIO 2: AFFILIATE OOTD ANAK (STITCH 10s + 5s + GLOW + VO IBU LEMBUT!)
+  // =========================================================================
+  // =========================================================================
+  var cAff = document.getElementById("stageAff");
+  var ctxA = cAff.getContext("2d", { alpha: false });
+  var progAff = document.getElementById("progAff");
+  var sceneLblAff = document.getElementById("sceneLblAff");
+  var timeLblAff = document.getElementById("timeLblAff");
+  var affDurBadge = document.getElementById("affDurBadge");
+  var affVid1Inp = document.getElementById("affVid1");
+  var affVid2Inp = document.getElementById("affVid2");
+  var affMeta1 = document.getElementById("affMeta1");
+  var affMeta2 = document.getElementById("affMeta2");
+  var affGlowSel = document.getElementById("affGlowSel");
+  var affTransDur = document.getElementById("affTransDur");
+  var affBadgeTxt = document.getElementById("affBadgeTxt");
+  var affProdImg = document.getElementById("affProdImg");
+  var affImgMeta = document.getElementById("affImgMeta");
+  var affCatSel = document.getElementById("affCatSel");
+  var affProdInfo = document.getElementById("affProdInfo");
+  var btnAiScriptAff = document.getElementById("btnAiScriptAff");
+  var affScriptBox = document.getElementById("affScriptBox");
+  var affVoiceSel = document.getElementById("affVoiceSel");
+  var affAudioMode = document.getElementById("affAudioMode");
+  var bgmBoxAff = document.getElementById("bgmBoxAff");
+  var bgmFileAff = document.getElementById("bgmFileAff");
+  var bgmInfoAff = document.getElementById("bgmInfoAff");
+  var btnGenVoAff = document.getElementById("btnGenVoAff");
+  var btnTestVoAff = document.getElementById("btnTestVoAff");
+  var voBadgeAff = document.getElementById("voBadgeAff");
+  var voStAff = document.getElementById("voStAff");
+  var resAff = document.getElementById("resAff");
+  var btnPrevAff = document.getElementById("btnPrevAff");
+  var btnRendAff = document.getElementById("btnRendAff");
+  var btnStopAff = document.getElementById("btnStopAff");
+  var stAff = document.getElementById("stAff");
+  var capBoxAff = document.getElementById("capBoxAff");
+  var btnCopyCapAff = document.getElementById("btnCopyCapAff");
+
+  var hidV1 = document.getElementById("hidVid1");
+  var hidV2 = document.getElementById("hidVid2");
+
+  var affV1Ready = false, affV2Ready = false;
+  var affDur1 = 0, affDur2 = 0, affTotalDur = 15.0;
+  var affUrl1 = "", affUrl2 = "";
+  var affVoBytes = null, affVoDur = 0;
+  var affCustomBgm = null, affCustomBgmName = "";
+  var affProdImgB64 = "", affProdImgMime = "";
+  var affRunning = false, affCancel = false, affRaf = null, affLiveAc = null;
+
+  function setStAff(txt, cls) { stAff.innerHTML = txt; stAff.className = "status" + (cls ? " " + cls : ""); }
+  function setVoStAff(txt, cls) { voStAff.innerHTML = txt; voStAff.className = "status" + (cls ? " " + cls : ""); }
+
+  affAudioMode.addEventListener("change", function () { bgmBoxAff.classList.toggle("show", this.value === "custom"); });
+  bgmFileAff.addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) { affCustomBgm = null; bgmInfoAff.textContent = "Belum dipilih."; return; }
+    affCustomBgmName = f.name;
+    f.arrayBuffer().then(function (ab) { affCustomBgm = ab; bgmInfoAff.textContent = "✅ Siap: " + f.name; });
+  });
+
+  // Optional Product Photo compressed to small JPEG base64 for Gemini Vision Auto-Script!
+  affProdImg.addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) { affProdImgB64 = ""; affProdImgMime = ""; affImgMeta.textContent = "Tidak ada foto produk."; return; }
+    affImgMeta.textContent = "⏳ Membaca foto produk...";
+    var fr = new FileReader();
+    fr.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var maxSide = 768, sc = Math.min(1, maxSide / Math.max(img.width, img.height));
+        var tc = document.createElement("canvas");
+        tc.width = Math.round(img.width * sc); tc.height = Math.round(img.height * sc);
+        tc.getContext("2d").drawImage(img, 0, 0, tc.width, tc.height);
+        var du = tc.toDataURL("image/jpeg", 0.82);
+        affProdImgB64 = du.split(",")[1] || "";
+        affProdImgMime = "image/jpeg";
+        affImgMeta.textContent = "✅ Foto siap dibaca AI (" + f.name + ") — klik ✨ Buat Naskah AI!";
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(f);
+  });
+
+  function updateAffTotals() {
+    affTotalDur = (affV1Ready ? affDur1 : 0) + (affV2Ready ? affDur2 : 0);
+    if (affTotalDur <= 0) affTotalDur = 15.0;
+    affDurBadge.textContent = affTotalDur.toFixed(1) + " dtk";
+    timeLblAff.textContent = "0.0s / " + affTotalDur.toFixed(1) + "s";
+    if (affV1Ready && affV2Ready) {
+      sceneLblAff.textContent = "Siap! Klip 1 (" + affDur1.toFixed(1) + "s) ✨ Klip 2 (" + affDur2.toFixed(1) + "s)";
+    }
+    drawAffPoster();
+  }
+
+  function loadClip(file, vidEl, metaEl, slot) {
+    if (!file) return;
+    metaEl.textContent = "⏳ Memuat video...";
+    var url = URL.createObjectURL(file);
+    if (slot === 1) { if (affUrl1) URL.revokeObjectURL(affUrl1); affUrl1 = url; }
+    else { if (affUrl2) URL.revokeObjectURL(affUrl2); affUrl2 = url; }
+    vidEl.onloadedmetadata = function () {
+      var d = vidEl.duration || 0;
+      if (slot === 1) { affV1Ready = true; affDur1 = d; }
+      else { affV2Ready = true; affDur2 = d; }
+      metaEl.textContent = "✅ " + file.name + " (" + d.toFixed(1) + " dtk • " + vidEl.videoWidth + "×" + vidEl.videoHeight + ")";
+      seekVideo(vidEl, Math.min(0.2, d * 0.1)).then(updateAffTotals);
+    };
+    vidEl.onerror = function () { metaEl.textContent = "❌ Format video tidak didukung browser."; };
+    vidEl.src = url;
+    vidEl.load();
+  }
+
+  affVid1Inp.addEventListener("change", function () { if (this.files && this.files[0]) loadClip(this.files[0], hidV1, affMeta1, 1); });
+  affVid2Inp.addEventListener("change", function () { if (this.files && this.files[0]) loadClip(this.files[0], hidV2, affMeta2, 2); });
+
+  function seekVideo(vEl, targetTime) {
+    return new Promise(function (resolve) {
+      if (!vEl || !vEl.duration || isNaN(vEl.duration)) return resolve();
+      var clamped = clamp(targetTime, 0, Math.max(0, vEl.duration - 0.035));
+      if (Math.abs(vEl.currentTime - clamped) < 0.008 && vEl.readyState >= 2) return resolve();
+      var done = false;
+      var finish = function () {
+        if (done) return; done = true;
+        vEl.removeEventListener("seeked", finish);
+        clearTimeout(tm);
+        resolve();
+      };
+      var tm = setTimeout(finish, 350);
+      vEl.addEventListener("seeked", finish);
+      try { vEl.currentTime = clamped; } catch (e) { finish(); }
+    });
+  }
+
+  // Draw Video Cover-Fitted cleanly into 9:16 vertical frame (with optional soft zoom pulse!)
+  function drawVideoCover(c, vEl, W, H, zoomScale, alpha) {
+    if (!vEl || vEl.readyState < 2 || !vEl.videoWidth) return;
+    var vw = vEl.videoWidth, vh = vEl.videoHeight;
+    var sc = Math.max(W / vw, H / vh) * (zoomScale || 1.0);
+    var dw = vw * sc, dh = vh * sc;
+    var dx = (W - dw) / 2, dy = (H - dh) / 2;
+    c.save();
+    c.globalAlpha = alpha !== undefined ? alpha : 1.0;
+    c.drawImage(vEl, dx, dy, dw, dh);
+    c.restore();
+  }
+
+  // LUXURY RADIANT GLOW TRANSITION ("BERSINAR" — Golden Bloom / Soft Pearl / Sparkle Flash!)
+  function drawRadiantTransition(c, W, H, p, style) {
+    // p goes 0 -> 1 across transition; intensity bell peaks sharply at p = 0.5
+    var intensity = Math.sin(clamp(p, 0, 1) * PI);
+    if (intensity <= 0.01) return;
+    var pow2 = intensity * intensity;
+
+    c.save();
+    c.globalCompositeOperation = "screen";
+
+    // 1. Central radiant light bloom
+    var cx = W / 2, cy = H * 0.46;
+    var rad = lerp(240, 960, intensity);
+    var g = c.createRadialGradient(cx, cy, 10, cx, cy, rad);
+    if (style === "pearl") {
+      g.addColorStop(0, "rgba(255, 255, 255, " + (pow2 * 0.98).toFixed(3) + ")");
+      g.addColorStop(0.42, "rgba(253, 242, 248, " + (intensity * 0.85).toFixed(3) + ")");
+      g.addColorStop(0.75, "rgba(251, 207, 232, " + (intensity * 0.50).toFixed(3) + ")");
+      g.addColorStop(1, "rgba(255, 255, 255, 0)");
+    } else if (style === "sparkle") {
+      g.addColorStop(0, "rgba(255, 255, 255, " + (pow2 * 1.0).toFixed(3) + ")");
+      g.addColorStop(0.35, "rgba(224, 242, 254, " + (intensity * 0.82).toFixed(3) + ")");
+      g.addColorStop(0.70, "rgba(254, 240, 138, " + (intensity * 0.52).toFixed(3) + ")");
+      g.addColorStop(1, "rgba(255, 255, 255, 0)");
+    } else {
+      // Warm Golden Sunlight Luxury Glow!
+      g.addColorStop(0, "rgba(255, 255, 255, " + (pow2 * 0.98).toFixed(3) + ")");
+      g.addColorStop(0.38, "rgba(254, 243, 199, " + (intensity * 0.90).toFixed(3) + ")");
+      g.addColorStop(0.72, "rgba(251, 191, 36, " + (intensity * 0.52).toFixed(3) + ")");
+      g.addColorStop(1, "rgba(255, 255, 255, 0)");
+    }
+    c.fillStyle = g;
+    c.fillRect(0, 0, W, H);
+
+    // 2. Rotating Volumetric Sunbeams!
+    c.save();
+    c.translate(cx, cy);
+    c.rotate(p * 1.15);
+    for (var i = 0; i < 12; i++) {
+      var a = (i / 12) * TWO_PI;
+      var rg = c.createRadialGradient(0, 0, 10, 0, 0, 820);
+      rg.addColorStop(0, "rgba(255, 255, 255, " + (intensity * 0.65).toFixed(3) + ")");
+      rg.addColorStop(1, "rgba(255, 255, 255, 0)");
+      c.fillStyle = rg;
+      c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 820, a - 0.08, a + 0.08); c.closePath();
+      c.fill();
+    }
+    c.restore();
+
+    // 3. Diagonal Silk Light Leak Streak sweeping across screen!
+    var sx = lerp(-240, W + 240, easeInOutCubic(p));
+    var lg = c.createLinearGradient(sx - 180, 0, sx + 180, H * 0.6);
+    lg.addColorStop(0, "rgba(255,255,255,0)");
+    lg.addColorStop(0.5, "rgba(255,255,255," + (intensity * 0.78).toFixed(3) + ")");
+    lg.addColorStop(1, "rgba(255,255,255,0)");
+    c.fillStyle = lg;
+    c.fillRect(0, 0, W, H);
+
+    // 4. Twinkling 4-Point Lens Stars!
+    var stars = [[0.24, 0.28, 38], [0.76, 0.34, 46], [0.50, 0.50, 74], [0.32, 0.68, 34], [0.72, 0.64, 40]];
+    for (var k = 0; k < stars.length; k++) {
+      var st = stars[k], sz = st[2] * intensity;
+      var px = st[0] * W, py = st[1] * H;
+      c.save(); c.translate(px, py); c.rotate(p * 1.6 + k);
+      c.fillStyle = "rgba(255, 255, 255, " + (intensity * 0.92).toFixed(3) + ")";
+      c.beginPath();
+      c.moveTo(0, -sz); c.quadraticCurveTo(0, 0, sz, 0);
+      c.quadraticCurveTo(0, 0, 0, sz); c.quadraticCurveTo(0, 0, -sz, 0);
+      c.quadraticCurveTo(0, 0, 0, -sz); c.closePath(); c.fill();
+      c.restore();
+    }
+    c.restore();
+  }
+
+  function renderAffFrame(t) {
+    var W = cAff.width, H = cAff.height;
+    var scale = W / 720;
+    var tDur = parseFloat(affTransDur.value) || 0.85;
+    var halfT = tDur / 2;
+    var splice = affDur1;
+    var glowStyle = affGlowSel.value || "gold";
+
+    ctxA.fillStyle = "#fdf2f8";
+    ctxA.fillRect(0, 0, W, H);
+
+    if (t < splice - halfT) {
+      drawVideoCover(ctxA, hidV1, W, H, 1.0, 1.0);
+      sceneLblAff.textContent = "🎞️ Klip 1 (" + t.toFixed(1) + "s / " + affDur1.toFixed(1) + "s)";
+    } else if (t <= splice + halfT) {
+      // Inside Radiant Glow Transition!
+      var tp = seg(t, splice - halfT, splice + halfT); // 0 -> 1
+      var zoom1 = lerp(1.0, 1.07, tp);
+      var zoom2 = lerp(1.07, 1.0, tp);
+      if (tp < 0.5) {
+        drawVideoCover(ctxA, hidV1, W, H, zoom1, 1.0);
+        if (tp > 0.3) drawVideoCover(ctxA, hidV2, W, H, zoom2, (tp - 0.3) / 0.4);
+      } else {
+        drawVideoCover(ctxA, hidV2, W, H, zoom2, 1.0);
+        if (tp < 0.7) drawVideoCover(ctxA, hidV1, W, H, zoom1, (0.7 - tp) / 0.4);
+      }
+      ctxA.save(); ctxA.scale(scale, scale);
+      drawRadiantTransition(ctxA, 720, 1280, tp, glowStyle);
+      ctxA.restore();
+      sceneLblAff.textContent = "✨ Transisi Bersinar ➔ Klip 2!";
+    } else {
+      drawVideoCover(ctxA, hidV2, W, H, 1.0, 1.0);
+      sceneLblAff.textContent = "🎞️ Klip 2 (" + (t - splice).toFixed(1) + "s / " + affDur2.toFixed(1) + "s)";
+    }
+
+    // Optional Floating Keranjang Kuning Pill Sticker
+    var bTxt = (affBadgeTxt.value || "").trim();
+    if (bTxt) {
+      ctxA.save(); ctxA.scale(scale, scale);
+      var pulse = 1 + Math.sin(t * 6.5) * 0.025;
+      ctxA.translate(360, 1140); ctxA.scale(pulse, pulse);
+      ctxA.font = "900 22px -apple-system, sans-serif";
+      var tw = ctxA.measureText(bTxt).width + 44, th = 56;
+      ctxA.shadowColor = "rgba(0,0,0,0.28)"; ctxA.shadowBlur = 18; ctxA.shadowOffsetY = 6;
+      rrect(ctxA, -tw / 2, -th / 2, tw, th, 28);
+      var bg = ctxA.createLinearGradient(-tw / 2, 0, tw / 2, 0);
+      bg.addColorStop(0, "#f59e0b"); bg.addColorStop(1, "#fbbf24");
+      ctxA.fillStyle = bg; ctxA.fill();
+      ctxA.shadowBlur = 0; ctxA.lineWidth = 2.5; ctxA.strokeStyle = "#ffffff"; ctxA.stroke();
+      ctxA.fillStyle = "#1e293b"; ctxA.textAlign = "center"; ctxA.textBaseline = "middle";
+      ctxA.fillText(bTxt, 0, 1);
+      ctxA.restore();
+    }
+  }
+
+  function drawAffPoster() {
+    var W = cAff.width, H = cAff.height;
+    if (affV1Ready) {
+      drawVideoCover(ctxA, hidV1, W, H, 1.0, 1.0);
+      if (affV2Ready) {
+        ctxA.save(); ctxA.scale(W / 720, H / 1280);
+        drawRadiantTransition(ctxA, 720, 1280, 0.25, affGlowSel.value);
+        ctxA.restore();
+      }
+      return;
+    }
+    var g = ctxA.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#fdf2f8"); g.addColorStop(0.5, "#fffbeb"); g.addColorStop(1, "#e0f2fe");
+    ctxA.fillStyle = g; ctxA.fillRect(0, 0, W, H);
+    ctxA.save(); ctxA.scale(W / 720, H / 1280);
+    ctxA.textAlign = "center";
+    ctxA.font = "900 84px -apple-system, sans-serif"; ctxA.fillText("👗✨", 360, 490);
+    ctxA.fillStyle = "#9d174d"; ctxA.font = "900 40px -apple-system, sans-serif";
+    ctxA.fillText("STUDIO OOTD ANAK", 360, 595);
+    ctxA.fillStyle = "#475569"; ctxA.font = "800 22px -apple-system, sans-serif";
+    ctxA.fillText("Gabung Klip 10 dtk + 5 dtk", 360, 648);
+    ctxA.fillText("Transisi Bersinar + VO Ibu Lembut", 360, 684);
+    ctxA.restore();
+  }
+  drawAffPoster();
+
+  // AI Auto-Script + Caption Generator for OOTD Anak!
+  btnAiScriptAff.addEventListener("click", async function () {
+    await ensureApiKeySavedIfTyped();
+    if (!hasServerApiKey) { setVoStAff("⚠️ Tempel <b>Gemini API Key</b> dulu di kotak paling atas ya Bro.", "err"); apiKeyInp.focus(); return; }
+
+    btnAiScriptAff.disabled = true;
+    setVoStAff("✨ AI sedang meracik naskah VO ibu lembut + caption OOTD anak pas " + affTotalDur.toFixed(0) + " detik...", "warn");
+    try {
+      var data = await genAffiliateScriptDirect(
+        affCatSel.value,
+        affProdInfo.value.trim(),
+        Math.round(affTotalDur),
+        affProdImgB64 || "",
+        affProdImgMime || ""
+      );
+      if (data.voScript) affScriptBox.value = data.voScript.trim();
+      if (data.caption) capBoxAff.value = data.caption.trim();
+      setVoStAff("✅ Naskah VO &amp; Caption AI jadi! Sekarang klik <b>🎙️ Generate VO Ibu-Ibu Lembut</b> di bawah.", "ok");
+    } catch (e) {
+      setVoStAff("❌ Gagal bikin naskah AI: " + (e && e.message ? e.message : e), "err");
+    }
+    btnAiScriptAff.disabled = false;
+  });
+
+  // Generate VO Ibu-Ibu Lembut (Sulafat!)
+  var AFF_PRESETS = {
+    sulafat_ibu: { engine: "gemini", voice: "Sulafat", style: "ibu-ibu muda Indonesia yang sangat lembut, hangat, ramah, keibuan, agak gemas manis seperti sedang ngobrol santai merekomendasikan baju anak ke sesama bunda di TikTok", label: "Sulafat (Ibu Lembut)" },
+    aoede_ibu:   { engine: "gemini", voice: "Aoede",   style: "ibu-ibu Indonesia yang hangat, halus, lembut, dan meyakinkan", label: "Aoede (Ibu Hangat)" },
+    kore_ibu:    { engine: "gemini", voice: "Kore", style: "bunda muda Indonesia yang ceria, ramah, lembut, dan antusias merekomendasikan OOTD anak", label: "Kore (Bunda Ceria)" }
+  };
+
+  async function generateAffVO() {
+    await ensureApiKeySavedIfTyped();
+    if (!hasServerApiKey) { setVoStAff("⚠️ Tempel <b>Gemini API Key</b> dulu di kotak paling atas ya Bro.", "err"); apiKeyInp.focus(); return false; }
+    var pr = AFF_PRESETS[affVoiceSel.value] || AFF_PRESETS.sulafat_ibu;
+    var txt = (affScriptBox.value || "").trim();
+    if (!txt) { setVoStAff("⚠️ Isi naskah VO dulu ya Bro.", "err"); return false; }
+
+    btnGenVoAff.disabled = true; btnTestVoAff.style.display = "none";
+    voBadgeAff.textContent = "Generating..."; voBadgeAff.style.background = "#d97706";
+    setVoStAff("⏳ Membuat suara <b>" + pr.label + "</b> (langsung dari Gemini AI)...", "warn");
+    try {
+      affVoBytes = await synthGeminiDirect(txt, pr.voice, pr.style);
+      affVoDur = await measureAudioDur(affVoBytes);
+      btnTestVoAff.style.display = "block";
+      var fitNote = (affV1Ready && affV2Ready && affVoDur > affTotalDur + 0.4)
+        ? (" (VO sedikit lebih panjang " + affVoDur.toFixed(1) + "s vs video " + affTotalDur.toFixed(1) + "s — otomatis disesuaikan halus tanpa kepotong!)")
+        : (" ✅ Pas banget dengan video " + affTotalDur.toFixed(1) + " detik!");
+      voBadgeAff.textContent = "✅ VO " + affVoDur.toFixed(1) + " dtk";
+      voBadgeAff.style.background = "#059669";
+      setVoStAff("✅ BERES! Suara <b>" + pr.label + "</b> (" + affVoDur.toFixed(1) + " dtk) siap!" + fitNote, "ok");
+      btnGenVoAff.disabled = false;
+      return true;
+    } catch (e) {
+      voBadgeAff.textContent = "Gagal"; voBadgeAff.style.background = "#dc2626";
+      setVoStAff("❌ " + e.message, "err");
+      btnGenVoAff.disabled = false;
+      return false;
+    }
+  }
+  btnGenVoAff.addEventListener("click", function () { generateAffVO(); });
+
+  btnTestVoAff.addEventListener("click", async function () {
+    if (!affVoBytes) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      var ac = new AC(); if (ac.state === "suspended") await ac.resume();
+      var buf = await ac.decodeAudioData(affVoBytes.slice(0));
+      var src = ac.createBufferSource(); src.buffer = buf; src.connect(ac.destination); src.start();
+      src.onended = function () { try { ac.close(); } catch (e) {} };
+    } catch (e) {}
+  });
+
+  // Affiliate Audio Graph: Sulafat Ibu Lembut + Radiant Shimmer Chime at Splice + Optional Soft BGM!
+  async function scheduleAudioAff(ctxA, mode, isOffline) {
+    var dur = affTotalDur;
+    var master = ctxA.createGain(); master.gain.value = 0.92; master.connect(ctxA.destination);
+    var bgmBus = ctxA.createGain(); bgmBus.gain.value = 1.0; bgmBus.connect(master);
+    var voBus = ctxA.createGain(); voBus.gain.value = 1.32; voBus.connect(master);
+    var t0 = isOffline ? 0 : (ctxA.currentTime + 0.08);
+
+    // Silky Shimmer Chime + Soft Air Whoosh right on the Radiant Glow Transition!
+    var nbLen = ctxA.sampleRate * 2, nb = ctxA.createBuffer(1, nbLen, ctxA.sampleRate), nd = nb.getChannelData(0), rg = 314159;
+    for (var i = 0; i < nbLen; i++) { rg = (rg * 16807) % 2147483647; nd[i] = (rg / 1073741823.5) - 1; }
+
+    var trAt = t0 + Math.max(0.1, affDur1 - 0.35);
+    var wSrc = ctxA.createBufferSource(); wSrc.buffer = nb;
+    var wFl = ctxA.createBiquadFilter(); wFl.type = "bandpass"; wFl.Q.value = 1.6;
+    wFl.frequency.setValueAtTime(500, trAt); wFl.frequency.exponentialRampToValueAtTime(3200, trAt + 0.38); wFl.frequency.exponentialRampToValueAtTime(700, trAt + 0.78);
+    var wG = ctxA.createGain(); wG.gain.setValueAtTime(0.001, trAt); wG.gain.linearRampToValueAtTime(0.18, trAt + 0.35); wG.gain.exponentialRampToValueAtTime(0.0001, trAt + 0.80);
+    wSrc.connect(wFl); wFl.connect(wG); wG.connect(master); wSrc.start(trAt); wSrc.stop(trAt + 0.84);
+
+    // Sparkling Fairy-Chime notes for "Bersinar" glow!
+    var chimeNotes = [1046.5, 1318.5, 1567.98, 2093.0];
+    for (var cn = 0; cn < chimeNotes.length; cn++) {
+      var o = ctxA.createOscillator(), g = ctxA.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(chimeNotes[cn], trAt + 0.14 + cn * 0.06);
+      g.gain.setValueAtTime(0.0001, trAt + 0.14 + cn * 0.06);
+      g.gain.linearRampToValueAtTime(0.11 * (1 - cn * 0.12), trAt + 0.16 + cn * 0.06);
+      g.gain.exponentialRampToValueAtTime(0.0001, trAt + 0.95 + cn * 0.06);
+      o.connect(g); g.connect(master); o.start(trAt + 0.14 + cn * 0.06); o.stop(trAt + 1.0 + cn * 0.06);
+    }
+
+    // VO Ibu Lembut (ZERO cut-off!)
+    if (affVoBytes) {
+      try {
+        var vBuf = await ctxA.decodeAudioData(affVoBytes.slice(0));
+        var vSrc = ctxA.createBufferSource(); vSrc.buffer = vBuf;
+        // If VO slightly exceeds video duration, gently fit within (dur - 0.25s) up to max 1.15x so end is NEVER clipped!
+        var avail = Math.max(2.0, dur - 0.30);
+        if (vBuf.duration > avail) vSrc.playbackRate.value = Math.min(1.16, vBuf.duration / avail);
+        var vStart = t0 + 0.18;
+        vSrc.connect(voBus); vSrc.start(vStart);
+        // Duck BGM gently under Mom's voice
+        bgmBus.gain.setValueAtTime(0.28, vStart);
+        bgmBus.gain.setValueAtTime(0.28, Math.min(t0 + dur - 0.2, vStart + (vBuf.duration / vSrc.playbackRate.value)));
+        bgmBus.gain.linearRampToValueAtTime(0.85, t0 + dur);
+      } catch (e) {}
+    }
+
+    // Optional Soft Warm Lullaby-Chic Piano BGM or Custom MP3
+    if (mode === "custom" && affCustomBgm) {
+      try {
+        var dec = await ctxA.decodeAudioData(affCustomBgm.slice(0));
+        var bs = ctxA.createBufferSource(); bs.buffer = dec; bs.loop = true;
+        var bg = ctxA.createGain();
+        bg.gain.setValueAtTime(0.001, t0); bg.gain.linearRampToValueAtTime(0.45, t0 + 0.35);
+        bg.gain.setValueAtTime(0.45, t0 + dur - 1.2); bg.gain.linearRampToValueAtTime(0.001, t0 + dur);
+        bs.connect(bg); bg.connect(bgmBus); bs.start(t0, 0, dur);
+      } catch (e) {}
+    } else if (mode === "soft") {
+      // Gentle warm F-Major boutique fashion music box / Rhodes chords
+      var chs = [[349.23, 440, 523.25, 659.25], [293.66, 349.23, 440, 523.25], [233.08, 293.66, 349.23, 440], [261.63, 329.63, 392, 523.25]];
+      for (var b = 0; b < Math.ceil(dur / 2.0); b++) {
+        var bt = b * 2.0, ch = chs[b % 4];
+        var fd = bt > dur - 2.0 ? clamp((dur - bt) / 2.0, 0.08, 1) : 1;
+        for (var j = 0; j < ch.length; j++) {
+          var o2 = ctxA.createOscillator(), g2 = ctxA.createGain();
+          o2.type = "sine"; o2.frequency.setValueAtTime(ch[j], t0 + bt + j * 0.08);
+          g2.gain.setValueAtTime(0.0001, t0 + bt + j * 0.08);
+          g2.gain.linearRampToValueAtTime(0.06 * fd, t0 + bt + j * 0.08 + 0.06);
+          g2.gain.exponentialRampToValueAtTime(0.0001, t0 + bt + 2.1);
+          o2.connect(g2); g2.connect(bgmBus); o2.start(t0 + bt + j * 0.08); o2.stop(t0 + bt + 2.2);
+        }
+      }
+    }
+    return t0;
+  }
+
+  function applyResAff() {
+    var w = parseInt(resAff.value, 10) === 1080 ? 1080 : 720;
+    var h = w === 1080 ? 1920 : 1280;
+    if (cAff.width !== w || cAff.height !== h) { cAff.width = w; cAff.height = h; }
+  }
+  function stopAff(keepMsg) {
+    affCancel = true; affRunning = false;
+    if (affRaf) { cancelAnimationFrame(affRaf); affRaf = null; }
+    try { hidV1.pause(); hidV2.pause(); } catch (e) {}
+    if (affLiveAc) { try { affLiveAc.close(); } catch (e) {} affLiveAc = null; }
+    btnPrevAff.disabled = false; btnRendAff.disabled = false; btnStopAff.style.display = "none";
+    if (!keepMsg) setStAff("Dihentikan.", "");
+  }
+
+  // Live Preview for Affiliate Stitcher (Smooth real-time playback of Video 1 -> Glow -> Video 2 + VO!)
+  btnPrevAff.addEventListener("click", async function () {
+    stopAff(true);
+    if (!affV1Ready || !affV2Ready) return setStAff("⚠️ Upload dulu <b>Video Klip 1</b> dan <b>Video Klip 2</b> di atas ya Bro!", "warn");
+    if (affAudioMode.value === "custom" && !affCustomBgm) return setStAff("⚠️ Pilih file lagu MP3 dulu.", "warn");
+    applyResAff();
+    await seekVideo(hidV1, 0);
+    await seekVideo(hidV2, 0);
+
+    var AC = window.AudioContext || window.webkitAudioContext;
+    affLiveAc = new AC(); if (affLiveAc.state === "suspended") await affLiveAc.resume();
+    affCancel = false; affRunning = true;
+    btnPrevAff.disabled = true; btnRendAff.disabled = true; btnStopAff.style.display = "block";
+    setStAff("▶️ Preview gabungan (" + affTotalDur.toFixed(1) + " dtk) + Transisi Bersinar + VO...", "ok");
+
+    var tDur = parseFloat(affTransDur.value) || 0.85, halfT = tDur / 2;
+    var v2Started = false;
+    var aStart = await scheduleAudioAff(affLiveAc, affAudioMode.value, false);
+    try { await hidV1.play(); } catch (e) {}
+
+    function tick() {
+      if (!affRunning || affCancel) return;
+      var el = Math.max(0, affLiveAc.currentTime - aStart);
+      if (!v2Started && el >= affDur1 - halfT) {
+        v2Started = true;
+        hidV2.currentTime = 0;
+        hidV2.play().catch(function () {});
+      }
+      if (el >= affTotalDur) {
+        renderAffFrame(affTotalDur); progAff.style.width = "100%";
+        timeLblAff.textContent = affTotalDur.toFixed(1) + "s / " + affTotalDur.toFixed(1) + "s";
+        stopAff(true); setStAff("✅ Preview selesai! Kalau udah cakep, klik <b>🚀 Render MP4 Frame-by-Frame</b>.", "ok"); return;
+      }
+      renderAffFrame(el); progAff.style.width = ((el / affTotalDur) * 100).toFixed(1) + "%";
+      timeLblAff.textContent = el.toFixed(1) + "s / " + affTotalDur.toFixed(1) + "s";
+      affRaf = requestAnimationFrame(tick);
+    }
+    affRaf = requestAnimationFrame(tick);
+  });
+
+  // Deterministic Frame-by-Frame MP4 Stitcher (ZERO dropped frames, 100% WA & TikTok ready!)
+  btnRendAff.addEventListener("click", async function () {
+    stopAff(true);
+    if (!affV1Ready || !affV2Ready) return setStAff("⚠️ Upload dulu <b>Video Klip 1</b> dan <b>Video Klip 2</b> di atas ya Bro!", "warn");
+    if (affAudioMode.value === "custom" && !affCustomBgm) return setStAff("⚠️ Pilih file lagu MP3 dulu.", "warn");
+    if (typeof Mp4Muxer === "undefined" || typeof VideoEncoder === "undefined") return setStAff("❌ Buka lewat Google Chrome terbaru dengan internet aktif saat memuat halaman.", "err");
+
+    applyResAff();
+    var W = cAff.width, H = cAff.height, dur = affTotalDur, totalF = Math.round(dur * FPS);
+    var tDur = parseFloat(affTransDur.value) || 0.85, halfT = tDur / 2;
+    affCancel = false; affRunning = true;
+    btnPrevAff.disabled = true; btnRendAff.disabled = true; btnStopAff.style.display = "block";
+    progAff.style.width = "0%";
+
+    try {
+      var vCfg = await pickVideoCodecConfig(W, H, dur);
+      if (!vCfg) throw new Error("Codec H.264 tidak didukung.");
+      var aCfg = await pickAudioCodecConfig();
+      var muxOpts = { target: new Mp4Muxer.ArrayBufferTarget(), video: { codec: "avc", width: W, height: H }, fastStart: "in-memory" };
+      if (aCfg) muxOpts.audio = { codec: "aac", numberOfChannels: 2, sampleRate: aCfg.sampleRate };
+      var muxer = new Mp4Muxer.Muxer(muxOpts);
+
+      if (aCfg) {
+        setStAff("⏳ 1/2 Merender audio VO Ibu Lembut + SFX Kilau (" + dur.toFixed(1) + " dtk)...", "warn");
+        var OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+        var sr = aCfg.sampleRate, offCtx = new OC(2, Math.ceil(dur * sr), sr);
+        await scheduleAudioAff(offCtx, affAudioMode.value, true);
+        var rBuf = await offCtx.startRendering();
+        if (affCancel) return;
+        var aErr = null, aEnc = new AudioEncoder({ output: function (c, m) { muxer.addAudioChunk(c, m); }, error: function (e) { aErr = e; } });
+        aEnc.configure(aCfg);
+        var c0 = rBuf.getChannelData(0), c1 = rBuf.numberOfChannels > 1 ? rBuf.getChannelData(1) : c0;
+        for (var off = 0; off < rBuf.length; off += 16384) {
+          if (affCancel) { aEnc.close(); return; }
+          if (aErr) throw aErr;
+          var ln = Math.min(16384, rBuf.length - off), pl = new Float32Array(ln * 2);
+          pl.set(c0.subarray(off, off + ln), 0); pl.set(c1.subarray(off, off + ln), ln);
+          var ad = new AudioData({ format: "f32-planar", sampleRate: sr, numberOfFrames: ln, numberOfChannels: 2, timestamp: Math.round((off / sr) * 1000000), data: pl });
+          aEnc.encode(ad); ad.close();
+          while (aEnc.encodeQueueSize > 8) await new Promise(function (r) { setTimeout(r, 4); });
+        }
+        await aEnc.flush(); aEnc.close(); if (aErr) throw aErr;
+      }
+
+      setStAff("✨ 2/2 Menggabungkan " + totalF + " frame + Transisi Bersinar (" + W + "×" + H + " @ 30 FPS)...", "warn");
+      var vErr = null, vEnc = new VideoEncoder({ output: function (c, m) { muxer.addVideoChunk(c, m); }, error: function (e) { vErr = e; } });
+      vEnc.configure(vCfg);
+      var fDurUs = Math.round(1000000 / FPS);
+
+      for (var f = 0; f < totalF; f++) {
+        if (affCancel) { vEnc.close(); return; }
+        if (vErr) throw vErr;
+        var t = f / FPS;
+
+        // Deterministic seek for exact frame accuracy!
+        if (t <= affDur1 + halfT) await seekVideo(hidV1, Math.min(affDur1 - 0.03, t));
+        if (t >= affDur1 - halfT) await seekVideo(hidV2, Math.max(0, t - (affDur1 - halfT)));
+
+        renderAffFrame(t);
+        var vf = new VideoFrame(cAff, { timestamp: Math.round((f * 1000000) / FPS), duration: fDurUs });
+        vEnc.encode(vf, { keyFrame: (f % (FPS * 2) === 0) }); vf.close();
+
+        if (f % 2 === 0 || f === totalF - 1) {
+          var pc = ((f + 1) / totalF) * 100;
+          progAff.style.width = pc.toFixed(1) + "%";
+          timeLblAff.textContent = (f + 1) + " / " + totalF + " Frame (" + pc.toFixed(0) + "%)";
+          await new Promise(function (r) { setTimeout(r, 0); });
+        }
+        while (vEnc.encodeQueueSize > 5) await new Promise(function (r) { setTimeout(r, 8); });
+      }
+
+      await vEnc.flush(); vEnc.close(); if (vErr) throw vErr;
+      muxer.finalize();
+      var blob = new Blob([muxer.target.buffer], { type: "video/mp4" });
+      var url = URL.createObjectURL(blob), fn = "OOTD-ANAK-" + dur.toFixed(0) + "S-BERSINAR.mp4";
+      var a = document.createElement("a"); a.href = url; a.download = fn; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 25000);
+      stopAff(true);
+      setStAff("✅ BERES BRO! <b>" + fn + "</b> (" + (blob.size / 1048576).toFixed(2) + " MB • H.264+AAC) masuk folder Download! Siap langsung upload TikTok Affiliate &amp; WA.", "ok");
+    } catch (err) { stopAff(true); setStAff("❌ Gagal render: " + (err.message || err), "err"); }
+  });
+
+  btnStopAff.addEventListener("click", function () { stopAff(false); });
+  btnCopyCapAff.addEventListener("click", function () { copyStr(capBoxAff.value, this, "✅ Caption OOTD Disalin!"); });
+})();
+</script>
+</body>
+</html>
